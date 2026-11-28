@@ -1,0 +1,86 @@
+{
+  "protocol": {
+    "size": [
+      256,
+      256
+    ],
+    "resampling": "Pillow bilinear RGB8",
+    "inputs": "original images and saved enhanced PNGs",
+    "uiqm_variant": "FUnIE-GAN 10px-block convention; vectorized float statistics",
+    "niqe_weight_sha256": "fa2aa4d12dd9595c3fb6bf8b4e1a15c79d5d1469238d0901c88dead195be578d",
+    "uranker_weight_sha256": "cd222f7d50e912a8a5c36058a5d584e548c779f2f4b402e151b99f3ae4f35b4a",
+    "uieb_enhancer_checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+    "pyiqa_version": "0.1.16",
+    "torch_version": "2.7.0+cu128",
+    "numpy_version": "2.0.2",
+    "scipy_version": "1.13.1",
+    "uranker_device": "cuda",
+    "niqe_device": "cpu"
+  },
+  "datasets": {
+    "U45": {
+      "count": 45,
+      "mean": {
+        "uiqm": {
+          "raw": 2.5551353031964714,
+          "enhanced": 3.202018404138025,
+          "delta": 0.6468831009415535,
+          "paired_interval_95": [
+            0.4763919590008815,
+            0.8209564308188759
+          ]
+        },
+        "niqe": {
+          "raw": 4.476253489838269,
+          "enhanced": 4.456633959327198,
+          "delta": -0.019619530511071234,
+          "paired_interval_95": [
+            -0.3085236581120651,
+            0.23936145746788468
+          ]
+        },
+        "uranker": {
+          "raw": -0.2742519008616606,
+          "enhanced": 1.9922925978899002,
+          "delta": 2.266544498751561,
+          "paired_interval_95": [
+            2.0096865985563235,
+            2.5263914904453686
+          ]
+        }
+      }
+    },
+    "C60": {
+      "count": 60,
+      "mean": {
+        "uiqm": {
+          "raw": 2.082019080503588,
+          "enhanced": 2.7188258913230103,
+          "delta": 0.6368068108194223,
+          "paired_interval_95": [
+            0.5331828278020347,
+            0.7455383524429844
+          ]
+        },
+        "niqe": {
+          "raw": 7.185945099302623,
+          "enhanced": 6.5965213411593595,
+          "delta": -0.5894237581432638,
+          "paired_interval_95": [
+            -1.0137923017061772,
+            -0.23121383945246918
+          ]
+        },
+        "uranker": {
+          "raw": -0.15622951017382244,
+          "enhanced": 1.2550877902656794,
+          "delta": 1.4113173004395019,
+          "paired_interval_95": [
+            1.2838712382270023,
+            1.535027099257956
+          ]
+        }
+      }
+    }
+  }
+}

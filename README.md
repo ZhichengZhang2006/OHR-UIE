@@ -1,12 +1,26 @@
 # OHR-UIE · OHR-Small
 
-**当前版本 `v1.0.0`**
+**当前版本 `v1.0.1`**
 
 OHR-Small 是一个用于水下 RGB 图像增强的 **307,149 参数**网络。仓库收录训练、断点恢复、批量推理、逐图评价，以及本机实验的配置、曲线和数值记录。
 
 | 版本 | 内容 | 实验覆盖 |
 |---|---|---|
 | [v1.0.0](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.0.0) | OHR-Small 基础模型及本机训练、评价流程 | 5 个有参考数据集独立训练和测试，UIEB 权重迁移至 U45、C60 |
+| [v1.0.1](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.0.1) | UIQM、NIQE、URanker 补测 | U45、C60 共 105 对原图与增强图 |
+
+## v1.0.1 无参考评价补全
+
+新增 UIQM、NIQE、URanker 的逐图评分和原图配对对照。以 UIEB 第 76 轮已生成的原尺寸增强 PNG 为输入，将原图和增强图分别双线性缩放到 256×256 后评分。表中列出原图到增强的均值变化。
+
+| 数据集 | UIQM ↑ | NIQE ↓ | URanker ↑ |
+|---|---:|---:|---:|
+| U45 | 2.5551 → 3.2020 | 4.4763 → 4.4566 | −0.2743 → 1.9923 |
+| C60 | 2.0820 → 2.7188 | 7.1859 → 6.5965 | −0.1562 → 1.2551 |
+
+两个数据集的 UIQM 与 URanker 均值均提高。C60 的 NIQE 下降 0.5894，U45 的 NIQE 配对差值区间跨过零。 [逐图补测](reports/no_reference_supplement_per_image.csv) · [区间和参数校验值](reports/no_reference_supplement.json)
+
+运行 `python -m tools.score_no_reference_supplement` 前需要完成 v1.0.0 的推理结果，将 `niqe_modelparameters.mat` 和含 `net` 键的 `URanker_ckpt.pth` 放入 `metric_assets/`，并安装 `pyiqa==0.1.16`。脚本校验参数文件的 SHA-256。 [评分入口](tools/score_no_reference_supplement.py) · [NIQE 参数](https://huggingface.co/chaofengc/IQA-PyTorch-Weights/blob/main/niqe_modelparameters.mat) · [URanker 作者仓库](https://github.com/RQ-Wu/UnderwaterRanker)
 
 ## v1.0.0 基础模型与实验
 
