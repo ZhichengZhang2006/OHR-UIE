@@ -1,0 +1,68 @@
+{
+  "UIEB": {
+    "phase": "completed",
+    "detail": {
+      "epochs": 128,
+      "test_count": 89,
+      "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt"
+    },
+    "updated": "2026-11-25T12:11:06.706763+08:00"
+  },
+  "LSUI": {
+    "phase": "completed",
+    "detail": {
+      "epochs": 128,
+      "test_count": 428,
+      "checkpoint": "runs\\train\\LSUI\\extend_to_128\\best.pt"
+    },
+    "updated": "2026-11-25T15:38:26.948124+08:00"
+  },
+  "UFO": {
+    "phase": "completed",
+    "detail": {
+      "epochs": 128,
+      "test_count": 120,
+      "checkpoint": "runs\\train\\UFO\\extend_to_128\\best.pt"
+    },
+    "updated": "2026-11-25T17:13:39.719697+08:00"
+  },
+  "EUVP-s": {
+    "phase": "completed",
+    "detail": {
+      "epochs": 128,
+      "test_count": 219,
+      "checkpoint": "runs\\train\\EUVP-s\\extend_to_128\\best.pt"
+    },
+    "updated": "2026-11-25T18:55:44.096950+08:00"
+  },
+  "EUVP-d": {
+    "phase": "completed",
+    "detail": {
+      "epochs": 128,
+      "test_count": 555,
+      "checkpoint": "runs\\train\\EUVP-d\\initial\\best.pt"
+    },
+    "updated": "2026-11-25T20:58:53.259212+08:00"
+  },
+  "U45": {
+    "phase": "completed",
+    "detail": {
+      "count": 45,
+      "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt"
+    },
+    "updated": "2026-11-25T12:11:14.900533+08:00"
+  },
+  "C60": {
+    "phase": "completed",
+    "detail": {
+      "count": 60,
+      "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt"
+    },
+    "updated": "2026-11-25T12:11:53.252113+08:00"
+  },
+  "suite": {
+    "phase": "completed",
+    "detail": null,
+    "updated": "2026-11-25T20:58:53.271211+08:00"
+  }
+}

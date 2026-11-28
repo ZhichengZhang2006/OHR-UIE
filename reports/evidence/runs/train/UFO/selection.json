@@ -1,0 +1,111 @@
+{
+  "dataset": "UFO",
+  "counts": {
+    "test": {
+      "original": 120,
+      "retained": 120,
+      "unique_inputs": 120
+    },
+    "val": {
+      "original": 300,
+      "retained": 298,
+      "unique_inputs": 297
+    },
+    "train": {
+      "original": 1200,
+      "retained": 1196,
+      "unique_inputs": 1190
+    }
+  },
+  "training_epochs": 128,
+  "selection": "runs/train/UFO/extend_to_128",
+  "checkpoint_sha256": "54a87b254c8baf5320774e2a1f27e46159106694ab0b90c4ff82c67fba353493",
+  "phases": [
+    {
+      "run": "runs/train/UFO/initial",
+      "epochs": 64,
+      "validation": {
+        "best_epoch": 63,
+        "best_validation_psnr_db": 27.820360423716426,
+        "completed_epochs": 64,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.06344340424548622,
+        "latest_median": 0.06205002895640489,
+        "relative_decrease": 0.021962492486844516,
+        "plateau": false
+      },
+      "initialized_from": null
+    },
+    {
+      "run": "runs/train/UFO/extend_to_080",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 16,
+        "best_validation_psnr_db": 27.838541641702395,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.061943044518447635,
+        "latest_median": 0.06115352500691063,
+        "relative_decrease": 0.012745894517694737,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UFO/initial"
+    },
+    {
+      "run": "runs/train/UFO/extend_to_096",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 14,
+        "best_validation_psnr_db": 27.86788605738625,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.06115849755305709,
+        "latest_median": 0.06041518748927874,
+        "relative_decrease": 0.012153831331999411,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UFO/extend_to_080"
+    },
+    {
+      "run": "runs/train/UFO/extend_to_112",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 14,
+        "best_validation_psnr_db": 27.890436387623627,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.06055460432326315,
+        "latest_median": 0.059815940014195684,
+        "relative_decrease": 0.01219831782112223,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UFO/extend_to_096"
+    },
+    {
+      "run": "runs/train/UFO/extend_to_128",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 14,
+        "best_validation_psnr_db": 27.90300693885529,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.06003729098267778,
+        "latest_median": 0.05930377519923109,
+        "relative_decrease": 0.012217669575702937,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UFO/extend_to_112"
+    }
+  ],
+  "converged_by_configured_loss_rule": false
+}

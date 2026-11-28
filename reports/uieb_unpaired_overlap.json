@@ -1,0 +1,8 @@
+{
+  "method": "SHA-256 of original EXIF-normalized decoded RGB and dimensions",
+  "matches": {
+    "U45": [],
+    "C60": []
+  },
+  "limitations": "Exact decoded equality only. Resized or re-encoded variants and neighboring frames may escape."
+}

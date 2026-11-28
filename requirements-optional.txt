@@ -1,0 +1,6 @@
+# Optional downstream/NR adapters. Not required for model training.
+# Freeze exact versions after validating on your own machine.
+opencv-python>=4.10,<5
+ultralytics>=8.3,<9
+pyiqa>=0.1.13,<0.2
+

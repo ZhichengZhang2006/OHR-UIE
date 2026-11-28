@@ -1,0 +1,135 @@
+{
+  "dataset": "UFO",
+  "source": "<dataset-root>/UFO",
+  "counts": {
+    "test": {
+      "original": 120,
+      "retained": 120,
+      "unique_inputs": 120
+    },
+    "val": {
+      "original": 300,
+      "retained": 298,
+      "unique_inputs": 297
+    },
+    "train": {
+      "original": 1200,
+      "retained": 1196,
+      "unique_inputs": 1190
+    }
+  },
+  "removed": [
+    {
+      "split": "val",
+      "id": "set_o244",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "split": "val",
+      "id": "set_u360",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "split": "train",
+      "id": "set_f216",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "split": "train",
+      "id": "set_o419",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "split": "train",
+      "id": "set_u256",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "split": "train",
+      "id": "set_u324",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          480
+        ]
+      ]
+    }
+  ],
+  "matching": "identical relative filename stem; size after EXIF normalization",
+  "overlap": "exact decoded RGB input or target across splits; priority test > val > train",
+  "limitations": "Local folder splits. Scene/video provenance and near-duplicates are unverified.",
+  "geometry": "Aligned LR 320x240 and HR 640x480 independently resized to 256x256 with Pillow bilinear and saved as lossless PNG. Audit uses original RGB."
+}

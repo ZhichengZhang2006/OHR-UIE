@@ -1,0 +1,70 @@
+{
+  "count": 428,
+  "mean": {
+    "out_of_range_fraction": 0.005798744077202028,
+    "q_level1": 0.7739116046055455,
+    "q_level2": 0.9315428441372987,
+    "q_level3": 0.9781251379819674,
+    "gain_min": 0.9258943825403106,
+    "gain_max": 2.0359210190928985,
+    "gain_mean": 1.3609449013928387,
+    "noise_scale_mean": 0.8194414931480015,
+    "sigma_proxy_r": 0.005455929405713088,
+    "sigma_proxy_g": 0.005535315925681911,
+    "sigma_proxy_b": 0.005503475030657844,
+    "psnr_db": 29.522022134382777,
+    "mse_01": 0.002047180519231137,
+    "ssim_gaussian11": 0.9235855433892166,
+    "ssim_box5": 0.9194180072746544,
+    "deltae00": 4.745874347892902,
+    "uciqe_lab_unit_v1": 0.3345330434999633,
+    "entropy_gray256": 7.274488471598233,
+    "clipped_fraction": 0.014164042250018254
+  },
+  "protocol": {
+    "checkpoint": "runs\\train\\LSUI\\extend_to_128\\best.pt",
+    "manifest": "manifests\\LSUI\\test.csv",
+    "output": "runs\\test\\LSUI",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "resize",
+    "side": 256,
+    "unpaired": false,
+    "quantize": false,
+    "save_images": true,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "7c7a6fd3839a8aae1508f9d0c8f80d38052bc8c5046a45b1e48d061a9d60beaf",
+  "manifest_sha256": "869b9d954b51702111208eacd3cada3dc58651534c7ff4baa5098fa4996c65e6",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}

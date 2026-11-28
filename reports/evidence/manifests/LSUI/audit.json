@@ -1,0 +1,334 @@
+{
+  "dataset": "LSUI",
+  "source": "<dataset-root>/LSUI",
+  "counts": {
+    "test": {
+      "original": 428,
+      "retained": 428,
+      "unique_inputs": 428
+    },
+    "val": {
+      "original": 428,
+      "retained": 425,
+      "unique_inputs": 425
+    },
+    "train": {
+      "original": 3423,
+      "retained": 3390,
+      "unique_inputs": 3376
+    }
+  },
+  "removed": [
+    {
+      "split": "val",
+      "id": "1074",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "val",
+      "id": "1191",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "val",
+      "id": "2648",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1098",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1122",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1185",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1250",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1287",
+      "reasons": [
+        "input_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1305",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1536",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1624",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1809",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1826",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1837",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1858",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1869",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "1936",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "196",
+      "reasons": [
+        "input_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "211",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "233",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "2587",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "2713",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "2851",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "2874",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "2956",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "305",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "3109",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "3157",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "3188",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "340",
+      "reasons": [
+        "input_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "392",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "550",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "571",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "664",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "714",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "932",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    }
+  ],
+  "matching": "identical relative filename stem; size after EXIF normalization",
+  "overlap": "exact decoded RGB input or target across splits; priority test > val > train",
+  "limitations": "Local folder splits. Scene/video provenance and near-duplicates are unverified."
+}

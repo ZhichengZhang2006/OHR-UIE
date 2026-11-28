@@ -1,0 +1,70 @@
+{
+  "count": 219,
+  "mean": {
+    "out_of_range_fraction": 0.008673100613808334,
+    "q_level1": 0.754808960439952,
+    "q_level2": 0.9007240162320334,
+    "q_level3": 0.9613542355358873,
+    "gain_min": 0.9249952424606777,
+    "gain_max": 1.8728695596189804,
+    "gain_mean": 1.2418473120693747,
+    "noise_scale_mean": 0.9061949266690642,
+    "sigma_proxy_r": 0.004956290345919663,
+    "sigma_proxy_g": 0.0049430156864447,
+    "sigma_proxy_b": 0.0050757589099341876,
+    "psnr_db": 28.87709301271875,
+    "mse_01": 0.001501408888014984,
+    "ssim_gaussian11": 0.8967230823346389,
+    "ssim_box5": 0.8902594316495608,
+    "deltae00": 4.083002768050231,
+    "uciqe_lab_unit_v1": 0.3395078395474285,
+    "entropy_gray256": 7.199578675621983,
+    "clipped_fraction": 0.02351720801227169
+  },
+  "protocol": {
+    "checkpoint": "runs\\train\\EUVP-s\\extend_to_128\\best.pt",
+    "manifest": "manifests\\EUVP-s\\test.csv",
+    "output": "runs\\test\\EUVP-s",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "resize",
+    "side": 256,
+    "unpaired": false,
+    "quantize": false,
+    "save_images": true,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "c2d1867591fdf74370ec4fabf1eb73c25bb64c6edb3b01786b6f18c52190ea81",
+  "manifest_sha256": "10158b43c5241ee6b61454716d13268d04be4c6db21ea2124f67e8ecbf612a05",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}

@@ -1,0 +1,293 @@
+{
+  "dataset": "EUVP-d",
+  "source": "<dataset-root>/EUVP-d",
+  "counts": {
+    "test": {
+      "original": 555,
+      "retained": 555,
+      "unique_inputs": 554
+    },
+    "val": {
+      "original": 555,
+      "retained": 550,
+      "unique_inputs": 550
+    },
+    "train": {
+      "original": 4440,
+      "retained": 4415,
+      "unique_inputs": 4405
+    }
+  },
+  "removed": [
+    {
+      "split": "val",
+      "id": "267559_sea_turtle_night_636",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "val",
+      "id": "268409_n01978287_60",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "val",
+      "id": "270298_sea_turtle_panama_443",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "val",
+      "id": "270628_n01914609_8352",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "val",
+      "id": "271386_scuba_costa_rica_271",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "264628_scuba_grenada_781",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "264968_scuba_barbados_64",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "265203_sea_turtle_kauai_160",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "265799_sea_turtle_panama_685",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "266336_scuba_caribbean_212",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "266436_sea_turtle_coral_reef_358",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "266631_sea_turtle_jellyfish_111",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "267514_sea_turtle_video_707",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "267992_sea_turtle_adorable_677",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "268582_n01914609_13977",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "268907_scuba_costa_rica_700",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "268965_sea_turtle_adorable_170",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "270198_sea_turtle_adorable_65",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "270299_scuba_bonaire_197",
+      "reasons": [
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "270661_n02607072_4866",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "270758_sea_turtle_underwater_108",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "271000_sea_turtle_coral_reef_10",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "271087_sea_turtle_video_7",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "271451_sea_turtle_adorable_679",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "271526_sea_turtle_video_232",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "272116_sea_turtle_adorable_101",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "272131_sea_turtle_top_269",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "272989_sea_turtle_kauai_92",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "273307_sea_turtle_sri_lanka_234",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "273825_n02526121_8015",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    }
+  ],
+  "matching": "identical relative filename stem; size after EXIF normalization",
+  "overlap": "exact decoded RGB input or target across splits; priority test > val > train",
+  "limitations": "Local folder splits. Scene/video provenance and near-duplicates are unverified."
+}

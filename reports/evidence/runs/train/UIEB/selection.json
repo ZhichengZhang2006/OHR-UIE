@@ -1,0 +1,111 @@
+{
+  "dataset": "UIEB",
+  "counts": {
+    "test": {
+      "original": 89,
+      "retained": 89,
+      "unique_inputs": 89
+    },
+    "val": {
+      "original": 89,
+      "retained": 89,
+      "unique_inputs": 89
+    },
+    "train": {
+      "original": 712,
+      "retained": 711,
+      "unique_inputs": 705
+    }
+  },
+  "training_epochs": 128,
+  "selection": "runs/train/UIEB/extend_to_080",
+  "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+  "phases": [
+    {
+      "run": "runs/train/UIEB/initial",
+      "epochs": 64,
+      "validation": {
+        "best_epoch": 64,
+        "best_validation_psnr_db": 23.563705130863966,
+        "completed_epochs": 64,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.07358094870666915,
+        "latest_median": 0.07117984750938147,
+        "relative_decrease": 0.03263210436249848,
+        "plateau": false
+      },
+      "initialized_from": null
+    },
+    {
+      "run": "runs/train/UIEB/extend_to_080",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 12,
+        "best_validation_psnr_db": 23.577921213027683,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.07099499113847267,
+        "latest_median": 0.06979102096173247,
+        "relative_decrease": 0.016958522811727838,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UIEB/initial"
+    },
+    {
+      "run": "runs/train/UIEB/extend_to_096",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 12,
+        "best_validation_psnr_db": 23.566530054765526,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.0697724619662879,
+        "latest_median": 0.06858229285574999,
+        "relative_decrease": 0.017057863188387607,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UIEB/extend_to_080"
+    },
+    {
+      "run": "runs/train/UIEB/extend_to_112",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 3,
+        "best_validation_psnr_db": 23.542948992208494,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.06862700490854712,
+        "latest_median": 0.06742395754280053,
+        "relative_decrease": 0.01753023270285181,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UIEB/extend_to_096"
+    },
+    {
+      "run": "runs/train/UIEB/extend_to_128",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 3,
+        "best_validation_psnr_db": 23.51695534305492,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.06756892051605401,
+        "latest_median": 0.0663445365317847,
+        "relative_decrease": 0.01812052012845769,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/UIEB/extend_to_112"
+    }
+  ],
+  "converged_by_configured_loss_rule": false
+}

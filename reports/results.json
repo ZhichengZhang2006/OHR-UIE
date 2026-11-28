@@ -1,0 +1,1037 @@
+{
+  "UIEB": {
+    "dataset": "UIEB",
+    "counts": {
+      "test": {
+        "original": 89,
+        "retained": 89,
+        "unique_inputs": 89
+      },
+      "val": {
+        "original": 89,
+        "retained": 89,
+        "unique_inputs": 89
+      },
+      "train": {
+        "original": 712,
+        "retained": 711,
+        "unique_inputs": 705
+      }
+    },
+    "training_epochs": 128,
+    "selection": "runs/train/UIEB/extend_to_080",
+    "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+    "phases": [
+      {
+        "run": "runs/train/UIEB/initial",
+        "epochs": 64,
+        "validation": {
+          "best_epoch": 64,
+          "best_validation_psnr_db": 23.563705130863966,
+          "completed_epochs": 64,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.07358094870666915,
+          "latest_median": 0.07117984750938147,
+          "relative_decrease": 0.03263210436249848,
+          "plateau": false
+        },
+        "initialized_from": null
+      },
+      {
+        "run": "runs/train/UIEB/extend_to_080",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 12,
+          "best_validation_psnr_db": 23.577921213027683,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.07099499113847267,
+          "latest_median": 0.06979102096173247,
+          "relative_decrease": 0.016958522811727838,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UIEB/initial"
+      },
+      {
+        "run": "runs/train/UIEB/extend_to_096",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 12,
+          "best_validation_psnr_db": 23.566530054765526,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.0697724619662879,
+          "latest_median": 0.06858229285574999,
+          "relative_decrease": 0.017057863188387607,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UIEB/extend_to_080"
+      },
+      {
+        "run": "runs/train/UIEB/extend_to_112",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 3,
+          "best_validation_psnr_db": 23.542948992208494,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.06862700490854712,
+          "latest_median": 0.06742395754280053,
+          "relative_decrease": 0.01753023270285181,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UIEB/extend_to_096"
+      },
+      {
+        "run": "runs/train/UIEB/extend_to_128",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 3,
+          "best_validation_psnr_db": 23.51695534305492,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.06756892051605401,
+          "latest_median": 0.0663445365317847,
+          "relative_decrease": 0.01812052012845769,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UIEB/extend_to_112"
+      }
+    ],
+    "converged_by_configured_loss_rule": false,
+    "score": {
+      "count": 89,
+      "mean": {
+        "out_of_range_fraction": 0.010175155169818435,
+        "q_level1": 0.8168291817890124,
+        "q_level2": 0.9619127739681287,
+        "q_level3": 0.9938973563440731,
+        "gain_min": 0.7661603073055825,
+        "gain_max": 1.7971333158150147,
+        "gain_mean": 1.3478537235367165,
+        "noise_scale_mean": 0.693775304247824,
+        "sigma_proxy_r": 0.0070738899129118476,
+        "sigma_proxy_g": 0.007367863657287835,
+        "sigma_proxy_b": 0.007149409712030647,
+        "psnr_db": 23.863490390603406,
+        "mse_01": 0.006419586432413221,
+        "ssim_gaussian11": 0.9119417408924569,
+        "ssim_box5": 0.9099604065498609,
+        "deltae00": 8.234642612398112,
+        "uciqe_lab_unit_v1": 0.35337120942627726,
+        "entropy_gray256": 7.481340399734907,
+        "clipped_fraction": 0.023347833183374297
+      },
+      "protocol": {
+        "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt",
+        "manifest": "manifests\\UIEB\\test.csv",
+        "output": "runs\\test\\UIEB",
+        "device": "cuda",
+        "amp": "off",
+        "geometry": "resize",
+        "side": 256,
+        "unpaired": false,
+        "quantize": false,
+        "save_images": true,
+        "legacy": false,
+        "diagnostics": true,
+        "niqe": false,
+        "cpu_threads": 4
+      },
+      "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+      "manifest_sha256": "8eabec0c7a92105e8c1599fbc7244096926f1ed0706380a09cab37417e256bcd",
+      "environment": {
+        "python": "3.9.25",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "torch": "2.7.0+cu128",
+        "torch_cuda_build": "12.8",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_bytes": 8518041600,
+        "capability": [
+          12,
+          0
+        ],
+        "bf16": true,
+        "architectures": [
+          "sm_50",
+          "sm_60",
+          "sm_61",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "checkpoint_is_smoke_test": false,
+      "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+    }
+  },
+  "U45": {
+    "count": 45,
+    "mean": {
+      "out_of_range_fraction": 0.017471087916702446,
+      "q_level1": 0.8274364180035061,
+      "q_level2": 0.9610116945372688,
+      "q_level3": 0.9857737090852525,
+      "gain_min": 0.8299825178252326,
+      "gain_max": 1.9970667044321695,
+      "gain_mean": 1.4141743527518378,
+      "noise_scale_mean": 0.7167675601111518,
+      "sigma_proxy_r": 0.0068518812871641585,
+      "sigma_proxy_g": 0.00788137256167829,
+      "sigma_proxy_b": 0.00742916253188418,
+      "uciqe_lab_unit_v1": 0.3630221018339025,
+      "entropy_gray256": 7.577486277544126,
+      "clipped_fraction": 0.04303622775607639
+    },
+    "protocol": {
+      "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt",
+      "manifest": "manifests\\U45\\test.csv",
+      "output": "runs\\test\\U45",
+      "device": "cuda",
+      "amp": "off",
+      "geometry": "native",
+      "side": 256,
+      "unpaired": true,
+      "quantize": false,
+      "save_images": true,
+      "legacy": false,
+      "diagnostics": true,
+      "niqe": false,
+      "cpu_threads": 4
+    },
+    "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+    "manifest_sha256": "3012800370ce55752beea51702d216fc99744e9291a27c6894b61bc69ce8e230",
+    "environment": {
+      "python": "3.9.25",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "torch": "2.7.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "vram_bytes": 8518041600,
+      "capability": [
+        12,
+        0
+      ],
+      "bf16": true,
+      "architectures": [
+        "sm_50",
+        "sm_60",
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ]
+    },
+    "checkpoint_is_smoke_test": false,
+    "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+  },
+  "C60": {
+    "count": 60,
+    "mean": {
+      "out_of_range_fraction": 0.006989544306687397,
+      "q_level1": 0.5761740416288376,
+      "q_level2": 0.7675720187524955,
+      "q_level3": 0.865394156674544,
+      "gain_min": 0.8437270785371462,
+      "gain_max": 2.0505605081717175,
+      "gain_mean": 1.5046359837055205,
+      "noise_scale_mean": 0.7266127288341522,
+      "sigma_proxy_r": 0.0022600991845441363,
+      "sigma_proxy_g": 0.0022752169015196463,
+      "sigma_proxy_b": 0.0022752169015196463,
+      "uciqe_lab_unit_v1": 0.3327082283405096,
+      "entropy_gray256": 7.302661977663435,
+      "clipped_fraction": 0.015200063025053778
+    },
+    "protocol": {
+      "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt",
+      "manifest": "manifests\\C60\\test.csv",
+      "output": "runs\\test\\C60",
+      "device": "cuda",
+      "amp": "off",
+      "geometry": "native",
+      "side": 256,
+      "unpaired": true,
+      "quantize": false,
+      "save_images": true,
+      "legacy": false,
+      "diagnostics": true,
+      "niqe": false,
+      "cpu_threads": 4
+    },
+    "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+    "manifest_sha256": "531654cecf5f3344aecfe01a798a2e9ad8655424a82e8d08ae79cae41a1e833d",
+    "environment": {
+      "python": "3.9.25",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "torch": "2.7.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "vram_bytes": 8518041600,
+      "capability": [
+        12,
+        0
+      ],
+      "bf16": true,
+      "architectures": [
+        "sm_50",
+        "sm_60",
+        "sm_61",
+        "sm_70",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ]
+    },
+    "checkpoint_is_smoke_test": false,
+    "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+  },
+  "LSUI": {
+    "dataset": "LSUI",
+    "counts": {
+      "test": {
+        "original": 428,
+        "retained": 428,
+        "unique_inputs": 428
+      },
+      "val": {
+        "original": 428,
+        "retained": 425,
+        "unique_inputs": 425
+      },
+      "train": {
+        "original": 3423,
+        "retained": 3390,
+        "unique_inputs": 3376
+      }
+    },
+    "training_epochs": 128,
+    "selection": "runs/train/LSUI/extend_to_128",
+    "checkpoint_sha256": "7c7a6fd3839a8aae1508f9d0c8f80d38052bc8c5046a45b1e48d061a9d60beaf",
+    "phases": [
+      {
+        "run": "runs/train/LSUI/initial",
+        "epochs": 64,
+        "validation": {
+          "best_epoch": 64,
+          "best_validation_psnr_db": 29.36789366778198,
+          "completed_epochs": 64,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.05118051801140593,
+          "latest_median": 0.0493856210789058,
+          "relative_decrease": 0.0350699250855594,
+          "plateau": false
+        },
+        "initialized_from": null
+      },
+      {
+        "run": "runs/train/LSUI/extend_to_080",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 16,
+          "best_validation_psnr_db": 29.452641565203205,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.049236453788294554,
+          "latest_median": 0.048384322730445226,
+          "relative_decrease": 0.01730691372521052,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/LSUI/initial"
+      },
+      {
+        "run": "runs/train/LSUI/extend_to_096",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 16,
+          "best_validation_psnr_db": 29.49021554449498,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.04844013369782309,
+          "latest_median": 0.04760784269873723,
+          "relative_decrease": 0.017181847686007903,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/LSUI/extend_to_080"
+      },
+      {
+        "run": "runs/train/LSUI/extend_to_112",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 16,
+          "best_validation_psnr_db": 29.513454847166056,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.04774303524521424,
+          "latest_median": 0.0469065137581136,
+          "relative_decrease": 0.017521330238099958,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/LSUI/extend_to_096"
+      },
+      {
+        "run": "runs/train/LSUI/extend_to_128",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 12,
+          "best_validation_psnr_db": 29.536234933245723,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.04709148527752158,
+          "latest_median": 0.04624544473084728,
+          "relative_decrease": 0.017965892171129722,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/LSUI/extend_to_112"
+      }
+    ],
+    "converged_by_configured_loss_rule": false,
+    "score": {
+      "count": 428,
+      "mean": {
+        "out_of_range_fraction": 0.005798744077202028,
+        "q_level1": 0.7739116046055455,
+        "q_level2": 0.9315428441372987,
+        "q_level3": 0.9781251379819674,
+        "gain_min": 0.9258943825403106,
+        "gain_max": 2.0359210190928985,
+        "gain_mean": 1.3609449013928387,
+        "noise_scale_mean": 0.8194414931480015,
+        "sigma_proxy_r": 0.005455929405713088,
+        "sigma_proxy_g": 0.005535315925681911,
+        "sigma_proxy_b": 0.005503475030657844,
+        "psnr_db": 29.522022134382777,
+        "mse_01": 0.002047180519231137,
+        "ssim_gaussian11": 0.9235855433892166,
+        "ssim_box5": 0.9194180072746544,
+        "deltae00": 4.745874347892902,
+        "uciqe_lab_unit_v1": 0.3345330434999633,
+        "entropy_gray256": 7.274488471598233,
+        "clipped_fraction": 0.014164042250018254
+      },
+      "protocol": {
+        "checkpoint": "runs\\train\\LSUI\\extend_to_128\\best.pt",
+        "manifest": "manifests\\LSUI\\test.csv",
+        "output": "runs\\test\\LSUI",
+        "device": "cuda",
+        "amp": "off",
+        "geometry": "resize",
+        "side": 256,
+        "unpaired": false,
+        "quantize": false,
+        "save_images": true,
+        "legacy": false,
+        "diagnostics": true,
+        "niqe": false,
+        "cpu_threads": 4
+      },
+      "checkpoint_sha256": "7c7a6fd3839a8aae1508f9d0c8f80d38052bc8c5046a45b1e48d061a9d60beaf",
+      "manifest_sha256": "869b9d954b51702111208eacd3cada3dc58651534c7ff4baa5098fa4996c65e6",
+      "environment": {
+        "python": "3.9.25",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "torch": "2.7.0+cu128",
+        "torch_cuda_build": "12.8",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_bytes": 8518041600,
+        "capability": [
+          12,
+          0
+        ],
+        "bf16": true,
+        "architectures": [
+          "sm_50",
+          "sm_60",
+          "sm_61",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "checkpoint_is_smoke_test": false,
+      "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+    }
+  },
+  "UFO": {
+    "dataset": "UFO",
+    "counts": {
+      "test": {
+        "original": 120,
+        "retained": 120,
+        "unique_inputs": 120
+      },
+      "val": {
+        "original": 300,
+        "retained": 298,
+        "unique_inputs": 297
+      },
+      "train": {
+        "original": 1200,
+        "retained": 1196,
+        "unique_inputs": 1190
+      }
+    },
+    "training_epochs": 128,
+    "selection": "runs/train/UFO/extend_to_128",
+    "checkpoint_sha256": "54a87b254c8baf5320774e2a1f27e46159106694ab0b90c4ff82c67fba353493",
+    "phases": [
+      {
+        "run": "runs/train/UFO/initial",
+        "epochs": 64,
+        "validation": {
+          "best_epoch": 63,
+          "best_validation_psnr_db": 27.820360423716426,
+          "completed_epochs": 64,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.06344340424548622,
+          "latest_median": 0.06205002895640489,
+          "relative_decrease": 0.021962492486844516,
+          "plateau": false
+        },
+        "initialized_from": null
+      },
+      {
+        "run": "runs/train/UFO/extend_to_080",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 16,
+          "best_validation_psnr_db": 27.838541641702395,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.061943044518447635,
+          "latest_median": 0.06115352500691063,
+          "relative_decrease": 0.012745894517694737,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UFO/initial"
+      },
+      {
+        "run": "runs/train/UFO/extend_to_096",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 14,
+          "best_validation_psnr_db": 27.86788605738625,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.06115849755305709,
+          "latest_median": 0.06041518748927874,
+          "relative_decrease": 0.012153831331999411,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UFO/extend_to_080"
+      },
+      {
+        "run": "runs/train/UFO/extend_to_112",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 14,
+          "best_validation_psnr_db": 27.890436387623627,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.06055460432326315,
+          "latest_median": 0.059815940014195684,
+          "relative_decrease": 0.01219831782112223,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UFO/extend_to_096"
+      },
+      {
+        "run": "runs/train/UFO/extend_to_128",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 14,
+          "best_validation_psnr_db": 27.90300693885529,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.06003729098267778,
+          "latest_median": 0.05930377519923109,
+          "relative_decrease": 0.012217669575702937,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/UFO/extend_to_112"
+      }
+    ],
+    "converged_by_configured_loss_rule": false,
+    "score": {
+      "count": 120,
+      "mean": {
+        "out_of_range_fraction": 0.006662919994892036,
+        "q_level1": 0.7227466697494189,
+        "q_level2": 0.8802437206109365,
+        "q_level3": 0.9499092812339465,
+        "gain_min": 0.8956491261720657,
+        "gain_max": 1.7752088397741317,
+        "gain_mean": 1.2111763298511504,
+        "noise_scale_mean": 0.9297435353199641,
+        "sigma_proxy_r": 0.004792193305911496,
+        "sigma_proxy_g": 0.0047437423005855335,
+        "sigma_proxy_b": 0.004840645492852976,
+        "psnr_db": 27.930561309809296,
+        "mse_01": 0.0020415021946289026,
+        "ssim_gaussian11": 0.8709983328598168,
+        "ssim_box5": 0.8634420062104861,
+        "deltae00": 4.595161397292556,
+        "uciqe_lab_unit_v1": 0.35002123742525576,
+        "entropy_gray256": 7.10016621738907,
+        "clipped_fraction": 0.018141428629557293
+      },
+      "protocol": {
+        "checkpoint": "runs\\train\\UFO\\extend_to_128\\best.pt",
+        "manifest": "manifests\\UFO\\test.csv",
+        "output": "runs\\test\\UFO",
+        "device": "cuda",
+        "amp": "off",
+        "geometry": "resize",
+        "side": 256,
+        "unpaired": false,
+        "quantize": false,
+        "save_images": true,
+        "legacy": false,
+        "diagnostics": true,
+        "niqe": false,
+        "cpu_threads": 4
+      },
+      "checkpoint_sha256": "54a87b254c8baf5320774e2a1f27e46159106694ab0b90c4ff82c67fba353493",
+      "manifest_sha256": "373eaad76034e1c2e74b7313705ade88c3a5db0e4182be3182ac05e80d686d09",
+      "environment": {
+        "python": "3.9.25",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "torch": "2.7.0+cu128",
+        "torch_cuda_build": "12.8",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_bytes": 8518041600,
+        "capability": [
+          12,
+          0
+        ],
+        "bf16": true,
+        "architectures": [
+          "sm_50",
+          "sm_60",
+          "sm_61",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "checkpoint_is_smoke_test": false,
+      "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+    }
+  },
+  "EUVP-s": {
+    "dataset": "EUVP-s",
+    "counts": {
+      "test": {
+        "original": 219,
+        "retained": 219,
+        "unique_inputs": 219
+      },
+      "val": {
+        "original": 218,
+        "retained": 218,
+        "unique_inputs": 218
+      },
+      "train": {
+        "original": 1748,
+        "retained": 1744,
+        "unique_inputs": 1733
+      }
+    },
+    "training_epochs": 128,
+    "selection": "runs/train/EUVP-s/extend_to_128",
+    "checkpoint_sha256": "c2d1867591fdf74370ec4fabf1eb73c25bb64c6edb3b01786b6f18c52190ea81",
+    "phases": [
+      {
+        "run": "runs/train/EUVP-s/initial",
+        "epochs": 64,
+        "validation": {
+          "best_epoch": 61,
+          "best_validation_psnr_db": 28.8231235225631,
+          "completed_epochs": 64,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.05570961318380378,
+          "latest_median": 0.05439374462163093,
+          "relative_decrease": 0.02362013460462173,
+          "plateau": false
+        },
+        "initialized_from": null
+      },
+      {
+        "run": "runs/train/EUVP-s/extend_to_080",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 11,
+          "best_validation_psnr_db": 28.835570536599157,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.054298903139461896,
+          "latest_median": 0.053592324124461195,
+          "relative_decrease": 0.013012767738344836,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-s/initial"
+      },
+      {
+        "run": "runs/train/EUVP-s/extend_to_096",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 13,
+          "best_validation_psnr_db": 28.854556697884668,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.053587966414869105,
+          "latest_median": 0.05294342829051231,
+          "relative_decrease": 0.01202766530393949,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-s/extend_to_080"
+      },
+      {
+        "run": "runs/train/EUVP-s/extend_to_112",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 13,
+          "best_validation_psnr_db": 28.865899987764617,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.05300899066560723,
+          "latest_median": 0.052369522618625416,
+          "relative_decrease": 0.012063388473395416,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-s/extend_to_096"
+      },
+      {
+        "run": "runs/train/EUVP-s/extend_to_128",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 8,
+          "best_validation_psnr_db": 28.875155141626195,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.0525142933592337,
+          "latest_median": 0.051841174918782276,
+          "relative_decrease": 0.01281781392061843,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-s/extend_to_112"
+      }
+    ],
+    "converged_by_configured_loss_rule": false,
+    "score": {
+      "count": 219,
+      "mean": {
+        "out_of_range_fraction": 0.008673100613808334,
+        "q_level1": 0.754808960439952,
+        "q_level2": 0.9007240162320334,
+        "q_level3": 0.9613542355358873,
+        "gain_min": 0.9249952424606777,
+        "gain_max": 1.8728695596189804,
+        "gain_mean": 1.2418473120693747,
+        "noise_scale_mean": 0.9061949266690642,
+        "sigma_proxy_r": 0.004956290345919663,
+        "sigma_proxy_g": 0.0049430156864447,
+        "sigma_proxy_b": 0.0050757589099341876,
+        "psnr_db": 28.87709301271875,
+        "mse_01": 0.001501408888014984,
+        "ssim_gaussian11": 0.8967230823346389,
+        "ssim_box5": 0.8902594316495608,
+        "deltae00": 4.083002768050231,
+        "uciqe_lab_unit_v1": 0.3395078395474285,
+        "entropy_gray256": 7.199578675621983,
+        "clipped_fraction": 0.02351720801227169
+      },
+      "protocol": {
+        "checkpoint": "runs\\train\\EUVP-s\\extend_to_128\\best.pt",
+        "manifest": "manifests\\EUVP-s\\test.csv",
+        "output": "runs\\test\\EUVP-s",
+        "device": "cuda",
+        "amp": "off",
+        "geometry": "resize",
+        "side": 256,
+        "unpaired": false,
+        "quantize": false,
+        "save_images": true,
+        "legacy": false,
+        "diagnostics": true,
+        "niqe": false,
+        "cpu_threads": 4
+      },
+      "checkpoint_sha256": "c2d1867591fdf74370ec4fabf1eb73c25bb64c6edb3b01786b6f18c52190ea81",
+      "manifest_sha256": "10158b43c5241ee6b61454716d13268d04be4c6db21ea2124f67e8ecbf612a05",
+      "environment": {
+        "python": "3.9.25",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "torch": "2.7.0+cu128",
+        "torch_cuda_build": "12.8",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_bytes": 8518041600,
+        "capability": [
+          12,
+          0
+        ],
+        "bf16": true,
+        "architectures": [
+          "sm_50",
+          "sm_60",
+          "sm_61",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "checkpoint_is_smoke_test": false,
+      "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+    }
+  },
+  "EUVP-d": {
+    "dataset": "EUVP-d",
+    "counts": {
+      "test": {
+        "original": 555,
+        "retained": 555,
+        "unique_inputs": 554
+      },
+      "val": {
+        "original": 555,
+        "retained": 550,
+        "unique_inputs": 550
+      },
+      "train": {
+        "original": 4440,
+        "retained": 4415,
+        "unique_inputs": 4405
+      }
+    },
+    "training_epochs": 128,
+    "selection": "runs/train/EUVP-d/initial",
+    "checkpoint_sha256": "c50a798f07fb2b6928833b3cbfb1f22c8f983a7e358a5af0ff94c7b6c6ec6885",
+    "phases": [
+      {
+        "run": "runs/train/EUVP-d/initial",
+        "epochs": 64,
+        "validation": {
+          "best_epoch": 52,
+          "best_validation_psnr_db": 22.64962325167654,
+          "completed_epochs": 64,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.08448154715101824,
+          "latest_median": 0.08198609322073236,
+          "relative_decrease": 0.02953844969038079,
+          "plateau": false
+        },
+        "initialized_from": null
+      },
+      {
+        "run": "runs/train/EUVP-d/extend_to_080",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 3,
+          "best_validation_psnr_db": 22.505134156963184,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.08105806925271808,
+          "latest_median": 0.07941574259731804,
+          "relative_decrease": 0.020261112441251096,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-d/initial"
+      },
+      {
+        "run": "runs/train/EUVP-d/extend_to_096",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 4,
+          "best_validation_psnr_db": 22.433554676314273,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.07870444327694104,
+          "latest_median": 0.0771953615755484,
+          "relative_decrease": 0.01917403438180176,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-d/extend_to_080"
+      },
+      {
+        "run": "runs/train/EUVP-d/extend_to_112",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 4,
+          "best_validation_psnr_db": 22.36098560945201,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.07688230759172046,
+          "latest_median": 0.07564381530945055,
+          "relative_decrease": 0.016108937427409948,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-d/extend_to_096"
+      },
+      {
+        "run": "runs/train/EUVP-d/extend_to_128",
+        "epochs": 16,
+        "validation": {
+          "best_epoch": 4,
+          "best_validation_psnr_db": 22.285401251731905,
+          "completed_epochs": 16,
+          "smoke_test": false
+        },
+        "decision": {
+          "previous_median": 0.07553065150959305,
+          "latest_median": 0.07449269830454922,
+          "relative_decrease": 0.013742145530308423,
+          "plateau": false
+        },
+        "initialized_from": "runs/train/EUVP-d/extend_to_112"
+      }
+    ],
+    "converged_by_configured_loss_rule": false,
+    "score": {
+      "count": 555,
+      "mean": {
+        "out_of_range_fraction": 0.003614765972248803,
+        "q_level1": 0.8396979255719228,
+        "q_level2": 0.9633731051608249,
+        "q_level3": 0.9881588104608897,
+        "gain_min": 0.7670760702442478,
+        "gain_max": 1.3233113134229506,
+        "gain_mean": 0.9833456986659282,
+        "noise_scale_mean": 0.684250568860286,
+        "sigma_proxy_r": 0.02035472208407481,
+        "sigma_proxy_g": 0.021012399400173274,
+        "sigma_proxy_b": 0.021002257736567574,
+        "psnr_db": 22.719064146983087,
+        "mse_01": 0.008248653116366156,
+        "ssim_gaussian11": 0.912001735010534,
+        "ssim_box5": 0.9094060585305498,
+        "deltae00": 11.217879120688652,
+        "uciqe_lab_unit_v1": 0.3072153640932086,
+        "entropy_gray256": 7.43576422100577,
+        "clipped_fraction": 0.007873947555954391
+      },
+      "protocol": {
+        "checkpoint": "runs\\train\\EUVP-d\\initial\\best.pt",
+        "manifest": "manifests\\EUVP-d\\test.csv",
+        "output": "runs\\test\\EUVP-d",
+        "device": "cuda",
+        "amp": "off",
+        "geometry": "resize",
+        "side": 256,
+        "unpaired": false,
+        "quantize": false,
+        "save_images": true,
+        "legacy": false,
+        "diagnostics": true,
+        "niqe": false,
+        "cpu_threads": 4
+      },
+      "checkpoint_sha256": "c50a798f07fb2b6928833b3cbfb1f22c8f983a7e358a5af0ff94c7b6c6ec6885",
+      "manifest_sha256": "517cb255a9c8bc1cfaeb55a78d65bef275469f5c77d0f33a57d50eb5a9c58e77",
+      "environment": {
+        "python": "3.9.25",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "torch": "2.7.0+cu128",
+        "torch_cuda_build": "12.8",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vram_bytes": 8518041600,
+        "capability": [
+          12,
+          0
+        ],
+        "bf16": true,
+        "architectures": [
+          "sm_50",
+          "sm_60",
+          "sm_61",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "checkpoint_is_smoke_test": false,
+      "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+    }
+  }
+}

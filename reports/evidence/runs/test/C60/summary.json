@@ -1,0 +1,65 @@
+{
+  "count": 60,
+  "mean": {
+    "out_of_range_fraction": 0.006989544306687397,
+    "q_level1": 0.5761740416288376,
+    "q_level2": 0.7675720187524955,
+    "q_level3": 0.865394156674544,
+    "gain_min": 0.8437270785371462,
+    "gain_max": 2.0505605081717175,
+    "gain_mean": 1.5046359837055205,
+    "noise_scale_mean": 0.7266127288341522,
+    "sigma_proxy_r": 0.0022600991845441363,
+    "sigma_proxy_g": 0.0022752169015196463,
+    "sigma_proxy_b": 0.0022752169015196463,
+    "uciqe_lab_unit_v1": 0.3327082283405096,
+    "entropy_gray256": 7.302661977663435,
+    "clipped_fraction": 0.015200063025053778
+  },
+  "protocol": {
+    "checkpoint": "runs\\train\\UIEB\\extend_to_080\\best.pt",
+    "manifest": "manifests\\C60\\test.csv",
+    "output": "runs\\test\\C60",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "native",
+    "side": 256,
+    "unpaired": true,
+    "quantize": false,
+    "save_images": true,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+  "manifest_sha256": "531654cecf5f3344aecfe01a798a2e9ad8655424a82e8d08ae79cae41a1e833d",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}

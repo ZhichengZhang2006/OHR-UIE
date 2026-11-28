@@ -1,0 +1,62 @@
+{
+  "dataset": "EUVP-s",
+  "source": "<dataset-root>/EUVP-s",
+  "counts": {
+    "test": {
+      "original": 219,
+      "retained": 219,
+      "unique_inputs": 219
+    },
+    "val": {
+      "original": 218,
+      "retained": 218,
+      "unique_inputs": 218
+    },
+    "train": {
+      "original": 1748,
+      "retained": 1744,
+      "unique_inputs": 1733
+    }
+  },
+  "removed": [
+    {
+      "split": "train",
+      "id": "im_f1307_",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "im_f1473_",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "im_f2060_",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    },
+    {
+      "split": "train",
+      "id": "im_f2092_",
+      "reasons": [
+        "input_rgb",
+        "target_rgb"
+      ],
+      "size_mismatch": null
+    }
+  ],
+  "matching": "identical relative filename stem; size after EXIF normalization",
+  "overlap": "exact decoded RGB input or target across splits; priority test > val > train",
+  "limitations": "Local folder splits. Scene/video provenance and near-duplicates are unverified."
+}

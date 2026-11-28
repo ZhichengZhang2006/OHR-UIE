@@ -1,0 +1,111 @@
+{
+  "dataset": "EUVP-d",
+  "counts": {
+    "test": {
+      "original": 555,
+      "retained": 555,
+      "unique_inputs": 554
+    },
+    "val": {
+      "original": 555,
+      "retained": 550,
+      "unique_inputs": 550
+    },
+    "train": {
+      "original": 4440,
+      "retained": 4415,
+      "unique_inputs": 4405
+    }
+  },
+  "training_epochs": 128,
+  "selection": "runs/train/EUVP-d/initial",
+  "checkpoint_sha256": "c50a798f07fb2b6928833b3cbfb1f22c8f983a7e358a5af0ff94c7b6c6ec6885",
+  "phases": [
+    {
+      "run": "runs/train/EUVP-d/initial",
+      "epochs": 64,
+      "validation": {
+        "best_epoch": 52,
+        "best_validation_psnr_db": 22.64962325167654,
+        "completed_epochs": 64,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.08448154715101824,
+        "latest_median": 0.08198609322073236,
+        "relative_decrease": 0.02953844969038079,
+        "plateau": false
+      },
+      "initialized_from": null
+    },
+    {
+      "run": "runs/train/EUVP-d/extend_to_080",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 3,
+        "best_validation_psnr_db": 22.505134156963184,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.08105806925271808,
+        "latest_median": 0.07941574259731804,
+        "relative_decrease": 0.020261112441251096,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/EUVP-d/initial"
+    },
+    {
+      "run": "runs/train/EUVP-d/extend_to_096",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 4,
+        "best_validation_psnr_db": 22.433554676314273,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.07870444327694104,
+        "latest_median": 0.0771953615755484,
+        "relative_decrease": 0.01917403438180176,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/EUVP-d/extend_to_080"
+    },
+    {
+      "run": "runs/train/EUVP-d/extend_to_112",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 4,
+        "best_validation_psnr_db": 22.36098560945201,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.07688230759172046,
+        "latest_median": 0.07564381530945055,
+        "relative_decrease": 0.016108937427409948,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/EUVP-d/extend_to_096"
+    },
+    {
+      "run": "runs/train/EUVP-d/extend_to_128",
+      "epochs": 16,
+      "validation": {
+        "best_epoch": 4,
+        "best_validation_psnr_db": 22.285401251731905,
+        "completed_epochs": 16,
+        "smoke_test": false
+      },
+      "decision": {
+        "previous_median": 0.07553065150959305,
+        "latest_median": 0.07449269830454922,
+        "relative_decrease": 0.013742145530308423,
+        "plateau": false
+      },
+      "initialized_from": "runs/train/EUVP-d/extend_to_112"
+    }
+  ],
+  "converged_by_configured_loss_rule": false
+}

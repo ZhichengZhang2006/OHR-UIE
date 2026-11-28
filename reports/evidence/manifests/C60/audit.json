@@ -1,0 +1,15 @@
+{
+  "dataset": "C60",
+  "source": "<dataset-root>/CH60",
+  "counts": {
+    "test": {
+      "original": 60,
+      "retained": 60,
+      "unique_inputs": 60
+    }
+  },
+  "removed": [],
+  "matching": "identical relative filename stem; size after EXIF normalization",
+  "overlap": "exact decoded RGB input or target across splits; priority test > val > train",
+  "limitations": "Local folder splits. Scene/video provenance and near-duplicates are unverified."
+}

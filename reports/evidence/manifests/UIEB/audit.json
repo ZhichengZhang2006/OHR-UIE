@@ -1,0 +1,34 @@
+{
+  "dataset": "UIEB",
+  "source": "<dataset-root>/UIEB",
+  "counts": {
+    "test": {
+      "original": 89,
+      "retained": 89,
+      "unique_inputs": 89
+    },
+    "val": {
+      "original": 89,
+      "retained": 89,
+      "unique_inputs": 89
+    },
+    "train": {
+      "original": 712,
+      "retained": 711,
+      "unique_inputs": 705
+    }
+  },
+  "removed": [
+    {
+      "split": "train",
+      "id": "582_img_",
+      "reasons": [
+        "input_rgb"
+      ],
+      "size_mismatch": null
+    }
+  ],
+  "matching": "identical relative filename stem; size after EXIF normalization",
+  "overlap": "exact decoded RGB input or target across splits; priority test > val > train",
+  "limitations": "Local folder splits. Scene/video provenance and near-duplicates are unverified."
+}

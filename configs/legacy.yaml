@@ -1,0 +1,29 @@
+# Unmodified uploaded network, retrained under the explicitly declared new split.
+model:
+  name: legacy
+data:
+  train_manifest: data/manifests/train.csv
+  val_manifest: data/manifests/val.csv
+  side: 256
+  train_geometry: resize
+  val_geometry: resize
+train:
+  seed: 42
+  epochs: 64
+  batch: 8
+  microbatch: 4
+  workers: 0
+  amp: auto
+  lr: 0.001
+  min_lr: 0.00004
+  weight_decay: 0.001
+  warmup_epochs: 3
+  grad_clip: 5.0
+  reliability_start: 3
+  reliability_ramp: 8
+  selection_start_epoch: 11
+  deterministic: false
+loss:
+  name: legacy
+run_dir: runs/legacy_seed42
+

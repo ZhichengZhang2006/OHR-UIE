@@ -1,0 +1,30 @@
+{
+  "python": "3.9.25",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.7.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "vram_bytes": 8518041600,
+  "capability": [
+    12,
+    0
+  ],
+  "bf16": true,
+  "architectures": [
+    "sm_50",
+    "sm_60",
+    "sm_61",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "actual_device": "cuda",
+  "amp_tested": "bf16",
+  "forward_backward_finite": true,
+  "parameters": 307149
+}

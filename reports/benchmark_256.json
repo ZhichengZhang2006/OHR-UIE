@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "arguments": {
+    "config": "configs/small.yaml",
+    "mode": "train",
+    "device": "cuda",
+    "amp": "auto",
+    "height": 256,
+    "width": 256,
+    "microbatch": 4,
+    "batch": 8,
+    "warmup": 3,
+    "steps": 10,
+    "output": "reports/benchmark_256.json",
+    "cpu_threads": 4,
+    "train_count": 0,
+    "epochs": 64
+  },
+  "amp_effective": "bf16",
+  "parameters": 307149,
+  "conv_macs_per_image": 749082880,
+  "conv_only_gflops_multiply_add_2": 1.49816576,
+  "median_batch_ms": 128.7099499999993,
+  "p95_batch_ms": 132.37627000000012,
+  "images_per_second": 66.46339943672275,
+  "peak_allocated_mib": 287.189453125,
+  "peak_reserved_mib": 326.0,
+  "scope": "Synthetic device-resident RGB; includes model/loss/backward/optimizer in train, excludes data IO/validation. PyTorch memory excludes driver context."
+}
