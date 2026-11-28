@@ -1,0 +1,70 @@
+{
+  "count": 89,
+  "mean": {
+    "out_of_range_fraction": 0.007857819394226435,
+    "q_level1": 0.8674510516477435,
+    "q_level2": 0.9735173931282558,
+    "q_level3": 0.993189177486334,
+    "gain_min": 0.7497609924064593,
+    "gain_max": 1.8199737460425731,
+    "gain_mean": 1.3601198678606012,
+    "noise_scale_mean": 0.6322026390038179,
+    "sigma_proxy_r": 0.006381688524414314,
+    "sigma_proxy_g": 0.006261226132491164,
+    "sigma_proxy_b": 0.0062285619500103626,
+    "psnr_db": 23.5880791898684,
+    "mse_01": 0.007473766382087644,
+    "ssim_gaussian11": 0.9047708395970333,
+    "ssim_box5": 0.9030628174208524,
+    "deltae00": 8.582051647225295,
+    "uciqe_lab_unit_v1": 0.3518044591566099,
+    "entropy_gray256": 7.455922981770088,
+    "clipped_fraction": 0.019032681925912922
+  },
+  "protocol": {
+    "checkpoint": "runs\\loss_minimal\\UIEB\\R3_adaptive_two\\best.pt",
+    "manifest": "manifests/UIEB/val.csv",
+    "output": "runs\\loss_minimal\\UIEB\\R3_adaptive_two\\validation",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "resize",
+    "side": 256,
+    "unpaired": false,
+    "quantize": false,
+    "save_images": false,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "2eddee7b996ecd17061d61c2bf99b7d98ffd58a9d4172b4e0d2611789af8a7ae",
+  "manifest_sha256": "782760eb4c71a8fdae7c819be46d10c275288320b8283dd5d1bcd9b79f57287d",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}

@@ -1,0 +1,19 @@
+{
+  "pid": 41396,
+  "stage": "complete",
+  "completed": [
+    "UIEB/R0_original",
+    "UIEB/R1_pixel",
+    "UIEB/R2_fixed_two",
+    "UIEB/R3_adaptive_two",
+    "EUVP-d/R0_original",
+    "EUVP-d/R1_pixel",
+    "EUVP-d/R2_fixed_two",
+    "EUVP-d/R3_adaptive_two"
+  ],
+  "count": 8,
+  "dataset": null,
+  "arm": null,
+  "epochs": 16,
+  "updated": "2026-11-26T17:11:28.997447+08:00"
+}

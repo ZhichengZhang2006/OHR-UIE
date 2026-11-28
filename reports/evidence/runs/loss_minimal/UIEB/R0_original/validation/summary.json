@@ -1,0 +1,70 @@
+{
+  "count": 89,
+  "mean": {
+    "out_of_range_fraction": 0.007983204434193784,
+    "q_level1": 0.843657300713357,
+    "q_level2": 0.9683827965447073,
+    "q_level3": 0.9919213284267469,
+    "gain_min": 0.7521112725306093,
+    "gain_max": 1.825980909754721,
+    "gain_mean": 1.3643560744403453,
+    "noise_scale_mean": 0.7022221296021108,
+    "sigma_proxy_r": 0.006381688524414314,
+    "sigma_proxy_g": 0.006261226132491164,
+    "sigma_proxy_b": 0.0062285619500103626,
+    "psnr_db": 23.573747230512204,
+    "mse_01": 0.00748116523132348,
+    "ssim_gaussian11": 0.9045726088728024,
+    "ssim_box5": 0.9028120690517212,
+    "deltae00": 8.591016704829187,
+    "uciqe_lab_unit_v1": 0.3521322834883898,
+    "entropy_gray256": 7.458773458277495,
+    "clipped_fraction": 0.019332371400983147
+  },
+  "protocol": {
+    "checkpoint": "runs\\loss_minimal\\UIEB\\R0_original\\best.pt",
+    "manifest": "manifests/UIEB/val.csv",
+    "output": "runs\\loss_minimal\\UIEB\\R0_original\\validation",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "resize",
+    "side": 256,
+    "unpaired": false,
+    "quantize": false,
+    "save_images": false,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "44335e9ddadab3c24ea1268b16c089d7a4f78d747f3ce5a99a81ab64c111fae6",
+  "manifest_sha256": "782760eb4c71a8fdae7c819be46d10c275288320b8283dd5d1bcd9b79f57287d",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}

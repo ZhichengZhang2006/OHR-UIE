@@ -1,0 +1,70 @@
+{
+  "count": 89,
+  "mean": {
+    "out_of_range_fraction": 0.008281522289252372,
+    "q_level1": 0.8429752769095175,
+    "q_level2": 0.9681527795416586,
+    "q_level3": 0.9918644582287649,
+    "gain_min": 0.75522143318412,
+    "gain_max": 1.8200884896717715,
+    "gain_mean": 1.362431653429953,
+    "noise_scale_mean": 0.7034920922825846,
+    "sigma_proxy_r": 0.006381688524414314,
+    "sigma_proxy_g": 0.006261226132491164,
+    "sigma_proxy_b": 0.0062285619500103626,
+    "psnr_db": 23.57792134559187,
+    "mse_01": 0.007443569703871793,
+    "ssim_gaussian11": 0.9049161216135748,
+    "ssim_box5": 0.9031512827685709,
+    "deltae00": 8.561601266810433,
+    "uciqe_lab_unit_v1": 0.353258133107739,
+    "entropy_gray256": 7.465247111455809,
+    "clipped_fraction": 0.019980955659673456
+  },
+  "protocol": {
+    "checkpoint": "runs/train/UIEB/extend_to_080/best.pt",
+    "manifest": "manifests/UIEB/val.csv",
+    "output": "runs\\loss_minimal\\UIEB\\parent\\validation",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "resize",
+    "side": 256,
+    "unpaired": false,
+    "quantize": false,
+    "save_images": false,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+  "manifest_sha256": "782760eb4c71a8fdae7c819be46d10c275288320b8283dd5d1bcd9b79f57287d",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}

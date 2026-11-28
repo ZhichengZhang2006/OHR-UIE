@@ -1,6 +1,6 @@
 # OHR-UIE · OHR-Small
 
-**当前版本 `v1.0.1`**
+**当前版本 `v1.1.0`**
 
 OHR-Small 是一个用于水下 RGB 图像增强的 **307,149 参数**网络。仓库收录训练、断点恢复、批量推理、逐图评价，以及本机实验的配置、曲线和数值记录。
 
@@ -8,6 +8,32 @@ OHR-Small 是一个用于水下 RGB 图像增强的 **307,149 参数**网络。�
 |---|---|---|
 | [v1.0.0](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.0.0) | OHR-Small 基础模型及本机训练、评价流程 | 5 个有参考数据集独立训练和测试，UIEB 权重迁移至 U45、C60 |
 | [v1.0.1](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.0.1) | UIQM、NIQE、URanker 补测 | U45、C60 共 105 对原图与增强图 |
+| [v1.1.0](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.1.0) | 精简损失与逐图输出梯度平衡 | UIEB、EUVP-d 各 4 组、每组 16 轮 |
+
+## v1.1.0 损失精简与自适应训练
+
+新增两目标训练配方。以 Charbonnier 为像素目标，用 Box5 SSIM 提供结构监督。R3 对逐图输出梯度范数求比并停止权重梯度，在结构梯度近零时只用像素项。训练记录梯度比值、余弦、回退比例和输出越界率。OHR-Small 的推理网络为 307,149 参数。
+
+UIEB 和 EUVP-d 各完成 4 组 16 轮微调。各数据集内共用父权重、训练划分、学习率和种子 42。下表为**验证** PSNR，来自各组独立选出的同一个最佳检查点。
+
+| 验证集 | 父权重 | R0 原八项 | R1 像素 | R2 固定双目标 | R3 自适应双目标 |
+|---|---:|---:|---:|---:|---:|
+| UIEB | 23.5779 | 23.5737 | 23.5823 | 23.5664 | **23.5881** |
+| EUVP-d | **22.6496** | 22.5947 | 22.5961 | 22.6011 | 22.6017 |
+
+- R3 相对 R2 在 UIEB 上高 0.0217 dB，在 EUVP-d 上高 0.0006 dB。EUVP-d 的配对区间跨过零，微调四组的最佳 PSNR 均低于父权重。
+- R1 相对 R0 的验证 PSNR 差异在两个数据集上都小于 0.01 dB，峰值保留显存为 294 MiB，对照 R0 为 342 MiB。
+- 这是同父权重、单种子验证筛选。独立测试、多种子和从头训练的对照仍待验证。 [完整筛选报告](reports/loss_minimal/REPORT.md) · [逐图配对区间](reports/loss_minimal/PAIRED_CONTRASTS.md)
+
+完成基础训练后，在同一工作副本中运行。入口从本地训练的 `selection.json` 读取父权重。若使用现有父权重，保留 `runs/train/UIEB/` 和 `runs/train/EUVP-d/` 中的入选权重、原 `selection.json` 和相应数据清单。
+
+```powershell
+python -m tools.run_minimal_loss --prepare-only
+python -m tools.run_minimal_loss
+python -m tools.analyze_minimal_loss
+```
+
+另开 PowerShell 可运行 `./Watch-MinimalLoss.ps1` 查看八组进度。 [独立训练入口](train_minimal.py) · [原始方案](docs/OHRSmall_精简与自适应损失方案.md)
 
 ## v1.0.1 无参考评价补全
 

@@ -1,0 +1,6 @@
+{
+  "best_epoch": 6,
+  "best_validation_psnr_db": 23.566385225088748,
+  "completed_epochs": 16,
+  "smoke_test": false
+}

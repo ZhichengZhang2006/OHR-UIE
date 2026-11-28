@@ -1,0 +1,42 @@
+{
+  "epochs": 16,
+  "datasets": {
+    "UIEB": {
+      "checkpoint": "runs/train/UIEB/extend_to_080/best.pt",
+      "checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+      "manifests": {
+        "train": "manifests/UIEB/train.csv",
+        "val": "manifests/UIEB/val.csv"
+      },
+      "manifest_hashes": {
+        "train": "9aa3e76a0217cf8e1898ab1636845d6dd7e486b5f92d506c60083ede76063bbe",
+        "val": "782760eb4c71a8fdae7c819be46d10c275288320b8283dd5d1bcd9b79f57287d"
+      },
+      "configs": {
+        "R0_original": "configs/loss_minimal/UIEB/R0_original.yaml",
+        "R1_pixel": "configs/loss_minimal/UIEB/R1_pixel.yaml",
+        "R2_fixed_two": "configs/loss_minimal/UIEB/R2_fixed_two.yaml",
+        "R3_adaptive_two": "configs/loss_minimal/UIEB/R3_adaptive_two.yaml"
+      }
+    },
+    "EUVP-d": {
+      "checkpoint": "runs/train/EUVP-d/initial/best.pt",
+      "checkpoint_sha256": "c50a798f07fb2b6928833b3cbfb1f22c8f983a7e358a5af0ff94c7b6c6ec6885",
+      "manifests": {
+        "train": "manifests/EUVP-d/train.csv",
+        "val": "manifests/EUVP-d/val.csv"
+      },
+      "manifest_hashes": {
+        "train": "dab945c9982491f4474945aa2d58e538f3546012d86f70da525248cb1ae4e4d9",
+        "val": "426e005e4687a8abbcbdbcd678906034614042ffba2dfc2b86dbc5b01207646f"
+      },
+      "configs": {
+        "R0_original": "configs/loss_minimal/EUVP-d/R0_original.yaml",
+        "R1_pixel": "configs/loss_minimal/EUVP-d/R1_pixel.yaml",
+        "R2_fixed_two": "configs/loss_minimal/EUVP-d/R2_fixed_two.yaml",
+        "R3_adaptive_two": "configs/loss_minimal/EUVP-d/R3_adaptive_two.yaml"
+      }
+    }
+  },
+  "selection": "validation PSNR"
+}

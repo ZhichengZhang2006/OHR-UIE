@@ -1,0 +1,70 @@
+{
+  "count": 89,
+  "mean": {
+    "out_of_range_fraction": 0.007505152793466264,
+    "q_level1": 0.8491523593999026,
+    "q_level2": 0.9694142997934577,
+    "q_level3": 0.992213896151339,
+    "gain_min": 0.7305405869912566,
+    "gain_max": 1.812914435783129,
+    "gain_mean": 1.3529977985982145,
+    "noise_scale_mean": 0.6854176735610105,
+    "sigma_proxy_r": 0.006381688524414314,
+    "sigma_proxy_g": 0.006261226132491164,
+    "sigma_proxy_b": 0.0062285619500103626,
+    "psnr_db": 23.582256128447145,
+    "mse_01": 0.007484692945033108,
+    "ssim_gaussian11": 0.9043894860528873,
+    "ssim_box5": 0.9026388308305419,
+    "deltae00": 8.5779566191943,
+    "uciqe_lab_unit_v1": 0.3515201005046944,
+    "entropy_gray256": 7.458983046560302,
+    "clipped_fraction": 0.018486280119820928
+  },
+  "protocol": {
+    "checkpoint": "runs\\loss_minimal\\UIEB\\R1_pixel\\best.pt",
+    "manifest": "manifests/UIEB/val.csv",
+    "output": "runs\\loss_minimal\\UIEB\\R1_pixel\\validation",
+    "device": "cuda",
+    "amp": "off",
+    "geometry": "resize",
+    "side": 256,
+    "unpaired": false,
+    "quantize": false,
+    "save_images": false,
+    "legacy": false,
+    "diagnostics": true,
+    "niqe": false,
+    "cpu_threads": 4
+  },
+  "checkpoint_sha256": "a9029937a6c264fba61a5956a73eb656435d61e009ac5b2ee18744cc82608c7c",
+  "manifest_sha256": "782760eb4c71a8fdae7c819be46d10c275288320b8283dd5d1bcd9b79f57287d",
+  "environment": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "torch": "2.7.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_bytes": 8518041600,
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "checkpoint_is_smoke_test": false,
+  "warning": "No-reference metrics have fixed local conventions; not historical Excel-compatible by assumption."
+}
