@@ -1,0 +1,22 @@
+{
+  "datasets": {
+    "UIEB": {
+      "sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+      "counts": {"train": 711, "val": 89},
+      "validation": {"psnr_db": 23.5779213456, "ssim_gaussian11": 0.9049161216, "deltae00": 8.5616012668}
+    },
+    "EUVP-d": {
+      "sha256": "c50a798f07fb2b6928833b3cbfb1f22c8f983a7e358a5af0ff94c7b6c6ec6885",
+      "counts": {"train": 4415, "val": 550},
+      "validation": {"psnr_db": 22.6496234057, "ssim_gaussian11": 0.9124197290, "deltae00": 11.2406363398}
+    }
+  },
+  "reproduction_tolerance": {"psnr_db": 0.01, "ssim_gaussian11": 0.001, "deltae00": 0.05},
+  "route": {"ll_sse_fraction": 0.80, "minimum_relative_detail_improvement": 0.01},
+  "screen": {"epochs": 24, "seed": 42, "selection_start_epoch": 4, "batch": 8, "microbatch": 4,
+             "base_lr": 0.00001, "base_min_lr": 0.000001, "head_lr": 0.0001, "head_min_lr": 0.00001,
+             "weight_decay": 0.001, "grad_clip": 5.0, "amp": "bf16",
+             "minimum_psnr_gain": 0.10, "minimum_ssim_delta": -0.001, "maximum_deltae_increase": 0.10},
+  "scratch": {"epochs": 64, "selection_start_epoch": 11, "base_lr": 0.001,
+              "base_min_lr": 0.00004, "warmup_epochs": 3, "reliability_start": 3, "reliability_ramp": 8}
+}
