@@ -15,9 +15,10 @@ import torch
 from PIL import Image
 from torch import nn
 
-from ohr.data import read_rgb, to_tensor
+from ohr.data import PairedDataset, read_rgb, to_tensor
 from ohr.metrics import no_reference_metrics
 from ohr.runtime import environment, load_checkpoint, sha256, write_json
+from ohr.wavelet import decompose
 from tools.keypoints import feature_metrics
 from tools.recovery_diagnose import write_rows
 
@@ -126,6 +127,62 @@ def benchmark(model, x, device, repeats=20):
             'nvidia_smi_before_after_mib_utilpct': [before, resource_probe()]}
 
 
+def fixed_paired_examples(home, screen, output, device):
+    """Select a small common set by fixed input/reference proxies, independent of model outputs."""
+    definitions = {
+        'low_light': 'minimum input luminance mean',
+        'colour_cast': 'maximum color difference between mean input and reference Lab vectors',
+        'weak_edges': 'minimum input-to-reference gradient ratio on strong reference gradients',
+        'noise_proxy': 'maximum input first-level HH median absolute deviation in flat reference regions',
+    }
+    from skimage.color import rgb2lab
+
+    result = {'rules': definitions, 'datasets': {}}
+    for dataset, candidates in screen['results'].items():
+        data = PairedDataset(str(home / 'manifests' / dataset / 'val.csv'))
+        best = {}
+        for i in range(len(data)):
+            item = data[i]
+            x, y = item['input'], item['target']
+            weights = x.new_tensor([.2126, .7152, .0722])[:, None, None]
+            gray_x, gray_y = (v.mul(weights).sum(0) for v in (x, y))
+
+            def gradient(gray):
+                return ((gray[1:, 1:] - gray[1:, :-1]).abs() +
+                        (gray[1:, 1:] - gray[:-1, 1:]).abs())
+
+            gx, gy = gradient(gray_x), gradient(gray_y)
+            strong = gy > torch.quantile(gy.flatten(), .8)
+            edge_ratio = float(gx[strong].mean() / gy[strong].mean()) if strong.any() else float('inf')
+            flat = torch.nn.functional.pad(gy, (1, 0, 1, 0), mode='constant')
+            flat = torch.nn.functional.avg_pool2d(flat[None, None], 2)[0, 0]
+            flat = flat <= torch.quantile(flat.flatten(), .33)
+            _, dwt = decompose(x[None])
+            high = dwt[0][0, :, 2, flat]
+            noise = (high - high.median(dim=1, keepdim=True).values).abs().median(dim=1).values.mean()
+            lab_x, lab_y = (rgb2lab(v.permute(1, 2, 0).numpy()).mean((0, 1)) for v in (x, y))
+            scores = {'low_light': -float(gray_x.mean()), 'colour_cast': float(np.linalg.norm(lab_x - lab_y)),
+                      'weak_edges': -edge_ratio, 'noise_proxy': float(noise)}
+            for label, value in scores.items():
+                if label not in best or value > best[label][0]:
+                    best[label] = (value, i)
+        weights = {'parent': home / 'parents' / f'{dataset}.pt'}
+        weights.update({name: home / 'results/screen' / dataset / f'{name}_R3_s42/best.pt'
+                        for name in candidates})
+        models = {label: load_checkpoint(path, device)[0] for label, path in weights.items()}
+        result['datasets'][dataset] = {}
+        for label, (score, i) in best.items():
+            example = data[i]
+            result['datasets'][dataset][label] = {'id': example['id'], 'ordering_score': score}
+            folder = output / 'paired_cases' / dataset / label
+            folder.mkdir(parents=True, exist_ok=True)
+            renders = {'input': example['input'], 'target': example['target']}
+            renders.update({name: enhance(model, example['input'], device) for name, model in models.items()})
+            for name, frame in renders.items():
+                Image.fromarray(png(frame)).save(folder / f'{name}.png')
+    return result
+
+
 def run(home, data_root, device):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -192,6 +249,7 @@ def run(home, data_root, device):
                                      for n in (256, 512)})
                 audit['resources'].setdefault(label, {})[dataset] = {'id': representative[1], **{
                     name: benchmark(model, value, device) for name, value in variants.items()}}
+    audit['paired_cases'] = fixed_paired_examples(home, screen, output, device)
     write_json(output / 'summary.json', audit)
 
 
