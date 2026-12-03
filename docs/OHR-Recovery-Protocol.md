@@ -36,3 +36,9 @@ OHR_PYTHON=/home/user/Conda/HVI/bin/python bash tools/run_recovery.sh \
 | EUVP-d | 1.0 | 22.6496 | 0.91242 | 11.2406 | 90.58% | 0.21% |
 
 阶段 A 选择 L1 低频校正与 S0 对照。两份父权重的 α 均已保存为 1.0，权重哈希与旧报告相符。三种 α 的逐组结果和环境见 [阶段 A 诊断记录](../reports/recovery/phase_a/decision.json)。CUDA BF16 采用 school-gpu2 的 HVI 环境，因为 CDF_FFT 无法初始化 CUDA。
+
+## 续训与冻结下游评估
+
+CUDA 落盘、重启后核验了优化器步数、学习率、α/β 和 Python、NumPy、CPU/CUDA 随机数状态，参数最大绝对差为 9.92e-6，验证 PSNR 差为 3.81e-6 dB。两种运行均使用默认非确定性 CUDA 算子。
+
+U45 和 C60 使用 UIEB 验证入选权重，固定原尺寸和 UCIQE-LabUnit-v1。同一批图额外运行固定 ORB 及人工单应诊断。DUO 使用已完成 100 轮训练的冻结检测器和 1111 张官方测试图，在原图、父权重增强与候选增强间保持相同几何和推理设置。资源比较报告 FP32、单图的 256、512 和固定原尺寸的实测时延、显存和卷积 MAC。

@@ -195,7 +195,8 @@ def run(args):
     if args.smoke:
         val.rows = val.rows[:4]
     validation = DataLoader(val, batch_size=4, num_workers=args.workers, pin_memory=True,
-                            persistent_workers=args.workers > 0)
+                            persistent_workers=args.workers > 0,
+                            generator=torch.Generator().manual_seed(args.seed + 1000000))
     provenance = {'protocol_sha256': sha256(PROTOCOL), 'source_hashes': source_hashes(),
                   'manifest_hashes': hashes, 'parent_sha256': parent_hash if not scratch else None,
                   'model_template_sha256': parent_hash, 'dataset': args.dataset, 'variant': args.variant,

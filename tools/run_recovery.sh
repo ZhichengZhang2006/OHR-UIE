@@ -7,22 +7,22 @@ exec 9>"$home/recovery.lock"
 flock -n 9
 mkdir -p "$home/logs"
 nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu --format=csv
-if [[ ! -f "$home/results/smoke/PASSED" ]]; then
-    if [[ ! -f "$home/results/smoke/resume/last.pt" ]]; then
+if [[ ! -f "$home/results/smoke_resume_v2/PASSED" ]]; then
+    if [[ ! -f "$home/results/smoke_resume_v2/resume/last.pt" ]]; then
         "$python" -u -m tools.train_recovery --root "$home" --dataset UIEB --variant S3 \
-            --output "$home/results/smoke/resume" --smoke --stop-after 1
+            --output "$home/results/smoke_resume_v2/resume" --smoke --stop-after 1
     fi
     "$python" -u -m tools.train_recovery --root "$home" --dataset UIEB --variant S3 \
-        --output "$home/results/smoke/resume" --smoke --resume
-    if [[ ! -f "$home/results/smoke/continuous/summary.json" ]]; then
+        --output "$home/results/smoke_resume_v2/resume" --smoke --resume
+    if [[ ! -f "$home/results/smoke_resume_v2/continuous/summary.json" ]]; then
         "$python" -u -m tools.train_recovery --root "$home" --dataset UIEB --variant S3 \
-            --output "$home/results/smoke/continuous" --smoke
+            --output "$home/results/smoke_resume_v2/continuous" --smoke
     fi
     "$python" - "$home" <<'PY'
 import sys
 from pathlib import Path
 import torch
-base = Path(sys.argv[1]) / 'results/smoke'
+base = Path(sys.argv[1]) / 'results/smoke_resume_v2'
 resumed, continuous = (torch.load(base / run / 'last.pt', map_location='cpu', weights_only=True)
                        for run in ('resume', 'continuous'))
 assert resumed['epoch'] == continuous['epoch'] == 2
