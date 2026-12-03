@@ -28,6 +28,8 @@ def evaluate_detector(home, detector_root, data_root, device):
         raise ValueError(f'Frozen detector must have finished 100 rounds, observed {epochs}')
     ann = data_root / 'DUO/annotations/instances_test.json'
     coco = COCO(str(ann))
+    # pycocotools 2.0.10 expects metadata that the DUO ground truth omits.
+    coco.dataset.setdefault('info', {})
     images = sorted(coco.imgs.values(), key=lambda item: item['id'])
     if len(images) != 1111:
         raise ValueError(f'DUO held-out manifest changed: {len(images)}')
@@ -61,6 +63,16 @@ def evaluate_detector(home, detector_root, data_root, device):
               'methods': {}}
     root = detector_root / 'data/duo/images/test'
     for label, wp in paths.items():
+        method_file = output / f'{label}_summary.json'
+        signature = {'detector': report['detector_checkpoint_sha256'],
+                     'annotation': report['annotation_sha256'], 'settings': common,
+                     'enhancer': sha256(wp) if wp else None}
+        if method_file.is_file():
+            saved = json.loads(method_file.read_text(encoding='utf-8'))
+            if saved['signature'] != signature:
+                raise ValueError(f'{label} prior method used a different comparison protocol')
+            report['methods'][label] = saved['metrics']
+            continue
         model = load_checkpoint(wp, device)[0] if wp else None
         predictions, timing = [], []
         for n, row in enumerate(images):
@@ -91,6 +103,7 @@ def evaluate_detector(home, detector_root, data_root, device):
                                     'recall_at_100': float(evaluator.stats[8]),
                                     'recall_small_at_100': float(evaluator.stats[9]),
                                     'enhancement_plus_detection_ms_p50_p95': np.quantile(timing, [.5, .95]).tolist()}
+        write_json(method_file, {'signature': signature, 'metrics': report['methods'][label]})
         print(label, report['methods'][label], flush=True)
     write_json(output / 'summary.json', report)
 

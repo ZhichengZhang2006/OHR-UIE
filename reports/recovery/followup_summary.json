@@ -1,0 +1,457 @@
+{
+  "weights": {
+    "raw": null,
+    "parent": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+    "L1": "228723a04637e83ed640b24c71cbbdecced2f24c899bf23db5ad995e185820de"
+  },
+  "manifest_hashes": {
+    "U45": "3012800370ce55752beea51702d216fc99744e9291a27c6894b61bc69ce8e230",
+    "C60": "531654cecf5f3344aecfe01a798a2e9ad8655424a82e8d08ae79cae41a1e833d"
+  },
+  "datasets": {
+    "U45": {
+      "raw": {
+        "no_reference_mean": {
+          "uciqe_lab_unit_v1": 0.29669818617526816,
+          "entropy_gray256": 6.839390569615061,
+          "clipped_fraction": 0.052630615234375,
+          "out_of_range_fraction": 0.0
+        },
+        "orb_mean": {
+          "keypoints_a": 639.3111111111111,
+          "keypoints_b": 571.7111111111111,
+          "repeatability": 0.8315180224621648,
+          "ratio_matches": 308.9555555555556,
+          "correct_matches": 306.3777777777778,
+          "match_precision": 0.9900346156511763,
+          "ransac_inliers": 306.44444444444446,
+          "homography_corner_error_px": 7.24459344463216,
+          "ransac_inlier_rate": 0.9900264455144765
+        },
+        "count": 45
+      },
+      "parent": {
+        "no_reference_mean": {
+          "uciqe_lab_unit_v1": 0.363021599412195,
+          "entropy_gray256": 7.577518438282004,
+          "clipped_fraction": 0.043055894639756946,
+          "out_of_range_fraction": 0.017479451497395833
+        },
+        "orb_mean": {
+          "keypoints_a": 1008.0444444444445,
+          "keypoints_b": 880.4,
+          "repeatability": 0.8190636083718618,
+          "ratio_matches": 417.77777777777777,
+          "correct_matches": 411.1111111111111,
+          "match_precision": 0.9840003226428847,
+          "ransac_inliers": 410.97777777777776,
+          "homography_corner_error_px": 0.8216195897923575,
+          "ransac_inlier_rate": 0.9837527684422073
+        },
+        "count": 45
+      },
+      "L1": {
+        "no_reference_mean": {
+          "uciqe_lab_unit_v1": 0.36408903412616456,
+          "entropy_gray256": 7.590383697399222,
+          "clipped_fraction": 0.04679667154947917,
+          "out_of_range_fraction": 0.018968483253761576
+        },
+        "orb_mean": {
+          "keypoints_a": 1008.7111111111111,
+          "keypoints_b": 882.1555555555556,
+          "repeatability": 0.818731175624394,
+          "ratio_matches": 419.93333333333334,
+          "correct_matches": 412.8666666666667,
+          "match_precision": 0.9831259319677744,
+          "ransac_inliers": 412.9555555555556,
+          "homography_corner_error_px": 0.8338103065888087,
+          "ransac_inlier_rate": 0.9833996185252428
+        },
+        "count": 45
+      }
+    },
+    "C60": {
+      "raw": {
+        "no_reference_mean": {
+          "uciqe_lab_unit_v1": 0.29110467486784214,
+          "entropy_gray256": 6.499811440557508,
+          "clipped_fraction": 0.05882056996063196,
+          "out_of_range_fraction": 0.0
+        },
+        "orb_mean": {
+          "keypoints_a": 790.2333333333333,
+          "keypoints_b": 723.3,
+          "repeatability": 0.8134535041641262,
+          "ratio_matches": 347.1166666666667,
+          "correct_matches": 338.8333333333333,
+          "match_precision": 0.9742601839873346,
+          "ransac_inliers": 338.35,
+          "homography_corner_error_px": 10.719428425530593,
+          "ransac_inlier_rate": 0.9736506260698637
+        },
+        "count": 60
+      },
+      "parent": {
+        "no_reference_mean": {
+          "uciqe_lab_unit_v1": 0.3327134372064799,
+          "entropy_gray256": 7.302688730155007,
+          "clipped_fraction": 0.015205204532651275,
+          "out_of_range_fraction": 0.00699112875621863
+        },
+        "orb_mean": {
+          "keypoints_a": 1163.4666666666667,
+          "keypoints_b": 1018.2666666666667,
+          "repeatability": 0.7804520587818631,
+          "ratio_matches": 434.3833333333333,
+          "correct_matches": 419.8333333333333,
+          "match_precision": 0.9572594515494612,
+          "ransac_inliers": 418.8333333333333,
+          "homography_corner_error_px": 15.378745485842227,
+          "ransac_inlier_rate": 0.9542452027582956
+        },
+        "count": 60
+      },
+      "L1": {
+        "no_reference_mean": {
+          "uciqe_lab_unit_v1": 0.33496772044684264,
+          "entropy_gray256": 7.319199923221173,
+          "clipped_fraction": 0.016424564365511908,
+          "out_of_range_fraction": 0.007462855681337485
+        },
+        "orb_mean": {
+          "keypoints_a": 1167.2666666666667,
+          "keypoints_b": 1024.2833333333333,
+          "repeatability": 0.780795840114886,
+          "ratio_matches": 435.76666666666665,
+          "correct_matches": 421.0,
+          "match_precision": 0.9548382988588944,
+          "ransac_inliers": 418.8,
+          "homography_corner_error_px": 17.59017334654927,
+          "ransac_inlier_rate": 0.9471297438113238
+        },
+        "count": 60
+      }
+    }
+  },
+  "resources": {
+    "parent": {
+      "U45": {
+        "id": "3",
+        "native": {
+          "shape": [
+            256,
+            256
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 749082880,
+          "model_ms_p50_p95": [
+            5.714944124221802,
+            7.429222488403326
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            6.224056531209499,
+            6.654416443780065
+          ],
+          "peak_allocated_mib": 16.78369140625,
+          "peak_reserved_mib": 34.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "526, 4"
+            ],
+            [
+              "528, 42"
+            ]
+          ]
+        },
+        "256": {
+          "shape": [
+            256,
+            256
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 749082880,
+          "model_ms_p50_p95": [
+            5.689856052398682,
+            7.30009620189667
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            6.353762000799179,
+            7.278637710260228
+          ],
+          "peak_allocated_mib": 16.78369140625,
+          "peak_reserved_mib": 34.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "526, 42"
+            ],
+            [
+              "528, 74"
+            ]
+          ]
+        },
+        "512": {
+          "shape": [
+            512,
+            512
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 749082880,
+          "model_ms_p50_p95": [
+            5.734911918640137,
+            8.777113246917727
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            7.190714532043785,
+            9.303449973231182
+          ],
+          "peak_allocated_mib": 50.22119140625,
+          "peak_reserved_mib": 76.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "570, 84"
+            ],
+            [
+              "570, 86"
+            ]
+          ]
+        }
+      },
+      "C60": {
+        "id": "15775",
+        "native": {
+          "shape": [
+            720,
+            1280
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 421361920,
+          "model_ms_p50_p95": [
+            7.256064176559448,
+            11.633356761932374
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            13.888687419239432,
+            16.901440208312124
+          ],
+          "peak_allocated_mib": 161.6591796875,
+          "peak_reserved_mib": 190.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "684, 45"
+            ],
+            [
+              "684, 93"
+            ]
+          ]
+        }
+      }
+    },
+    "L1": {
+      "U45": {
+        "id": "3",
+        "native": {
+          "shape": [
+            256,
+            256
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 755046656,
+          "model_ms_p50_p95": [
+            6.184959888458252,
+            8.38773803710938
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            6.873878475744277,
+            7.9312797926832
+          ],
+          "peak_allocated_mib": 16.90869140625,
+          "peak_reserved_mib": 34.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "526, 83"
+            ],
+            [
+              "528, 92"
+            ]
+          ]
+        },
+        "256": {
+          "shape": [
+            256,
+            256
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 755046656,
+          "model_ms_p50_p95": [
+            6.162944078445435,
+            6.857164692878728
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            6.7785720457322896,
+            7.528509496478365
+          ],
+          "peak_allocated_mib": 16.90869140625,
+          "peak_reserved_mib": 34.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "526, 92"
+            ],
+            [
+              "528, 91"
+            ]
+          ]
+        },
+        "512": {
+          "shape": [
+            512,
+            512
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 765073664,
+          "model_ms_p50_p95": [
+            6.259711980819702,
+            8.283289742469792
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            7.872812508139759,
+            10.08856519474648
+          ],
+          "peak_allocated_mib": 50.34619140625,
+          "peak_reserved_mib": 76.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "570, 91"
+            ],
+            [
+              "570, 94"
+            ]
+          ]
+        }
+      },
+      "C60": {
+        "id": "15775",
+        "native": {
+          "shape": [
+            720,
+            1280
+          ],
+          "batch": 1,
+          "amp": "off",
+          "repeats": 20,
+          "conv_macs": 469838080,
+          "model_ms_p50_p95": [
+            7.395327806472778,
+            12.349388933181764
+          ],
+          "tensor_end_to_end_ms_p50_p95": [
+            13.683864031918347,
+            17.021331004798412
+          ],
+          "peak_allocated_mib": 161.7294921875,
+          "peak_reserved_mib": 190.0,
+          "nvidia_smi_before_after_mib_utilpct": [
+            [
+              "684, 74"
+            ],
+            [
+              "684, 94"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.31",
+    "torch": "2.4.0+cu121",
+    "torch_cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "vram_bytes": 42298834944,
+    "capability": [
+      8,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "protocol": {
+    "no_reference_geometry": "native",
+    "uciqe": "UCIQE-LabUnit-v1",
+    "selection": "UIEB validation PSNR",
+    "synthetic_orb_views_per_image": 1,
+    "orb_overlap_mask": true,
+    "ransac_threshold_px": 3,
+    "feature_cap": 1500
+  },
+  "paired_cases": {
+    "rules": {
+      "low_light": "minimum input luminance mean",
+      "colour_cast": "maximum color difference between mean input and reference Lab vectors",
+      "weak_edges": "minimum input-to-reference gradient ratio on strong reference gradients",
+      "noise_proxy": "maximum input first-level HH median absolute deviation in flat reference regions"
+    },
+    "datasets": {
+      "UIEB": {
+        "low_light": {
+          "id": "690_img_",
+          "ordering_score": -0.17905357480049133
+        },
+        "colour_cast": {
+          "id": "909_img_",
+          "ordering_score": 96.68193817138672
+        },
+        "weak_edges": {
+          "id": "909_img_",
+          "ordering_score": -0.16754992306232452
+        },
+        "noise_proxy": {
+          "id": "766_img_",
+          "ordering_score": 0.008496732451021671
+        }
+      },
+      "EUVP-d": {
+        "low_light": {
+          "id": "269957_00030537",
+          "ordering_score": -0.1807081401348114
+        },
+        "colour_cast": {
+          "id": "267585_n01910747_11820",
+          "ordering_score": 111.98186492919922
+        },
+        "weak_edges": {
+          "id": "269327_n01985128_13725",
+          "ordering_score": -0.7800673246383667
+        },
+        "noise_proxy": {
+          "id": "265163_n02317335_6905",
+          "ordering_score": 0.037254899740219116
+        }
+      }
+    }
+  }
+}

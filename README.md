@@ -21,7 +21,9 @@ OHR-Small 是一个用于水下 RGB 图像增强的 **307,149 参数**网络。�
 | UIEB | 23.5779 | 23.5704 | 23.6225 | +0.0446 |
 | EUVP-d | 22.6496 | 22.5917 | 22.5962 | -0.0534 |
 
-保留父权重。后续对照采用 R1、R3 分别从头训练原结构 64 轮。筛选指标、逐图配对区间和资源消耗见 [阶段报告](reports/recovery/REPORT.md)。
+保留父权重。原结构 R1、R3 各完成 64 轮从头训练。相对 R1，R3 的 UIEB 验证 PSNR 增加 0.2014 dB，EUVP-d 变化为 −0.0275 dB。U45、C60 原尺寸评估和 ORB 合成视图匹配均已完成。冻结 DUO 检测比较中，原图、父权重增强和 L1 增强的 AP50:95 分别为 0.5511、0.4580 和 0.4533。
+
+[完整实验报告](reports/recovery/REPORT.md) · [微调筛选](reports/recovery/screen_summary.json) · [从头训练](reports/recovery/scratch_summary.json) · [无参考与推理资源](reports/recovery/followup_summary.json) · [冻结 DUO](reports/recovery/duo_summary.json)
 
 ## v1.1.0 损失精简与自适应训练
 

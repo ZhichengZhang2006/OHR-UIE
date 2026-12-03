@@ -1,0 +1,58 @@
+{
+  "detector_checkpoint_sha256": "76f3f6bbbeef9b0fbb2ae96d559833214d5829717dd65f3fb4a9210963257af5",
+  "annotation_sha256": "62184dcd98757eb33f5edb52ddef33cb8f252cef330f29f8da5139456616d820",
+  "count": 1111,
+  "split": "DUO official test",
+  "detector_training_epochs": 100,
+  "detector_architecture": "DUO-Task full including its own trained frontend",
+  "parameters": {
+    "imgsz": 640,
+    "rect": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "half": false,
+    "max_det": 300,
+    "verbose": false,
+    "device": 0,
+    "augment": false
+  },
+  "ap_small_max_original_box_area": 1024,
+  "methods": {
+    "raw": {
+      "enhancer_checkpoint_sha256": null,
+      "ap_50_95": 0.5511450531959808,
+      "ap50": 0.7558915718280823,
+      "small_ap": 0.47246322166194676,
+      "recall_at_100": 0.6842002526445017,
+      "recall_small_at_100": 0.7143875628140703,
+      "enhancement_plus_detection_ms_p50_p95": [
+        37.80937392730266,
+        165.01966398209333
+      ]
+    },
+    "parent": {
+      "enhancer_checkpoint_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+      "ap_50_95": 0.4580341840271173,
+      "ap50": 0.6747030643327853,
+      "small_ap": 0.3668009955852369,
+      "recall_at_100": 0.6209791279171356,
+      "recall_small_at_100": 0.5755810301507538,
+      "enhancement_plus_detection_ms_p50_p95": [
+        65.86704100482166,
+        286.75790346460417
+      ]
+    },
+    "L1": {
+      "enhancer_checkpoint_sha256": "228723a04637e83ed640b24c71cbbdecced2f24c899bf23db5ad995e185820de",
+      "ap_50_95": 0.45332517430768515,
+      "ap50": 0.6693163806256526,
+      "small_ap": 0.323192341378979,
+      "recall_at_100": 0.6132569789033215,
+      "recall_small_at_100": 0.49638819095477393,
+      "enhancement_plus_detection_ms_p50_p95": [
+        68.51184600964189,
+        408.6365434923209
+      ]
+    }
+  }
+}
