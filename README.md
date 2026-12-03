@@ -1,6 +1,6 @@
 # OHR-UIE · OHR-Small
 
-**当前版本 `v1.1.0`**
+**当前开发版本 `v1.2.0-rc.1`**
 
 OHR-Small 是一个用于水下 RGB 图像增强的 **307,149 参数**网络。仓库收录训练、断点恢复、批量推理、逐图评价，以及本机实验的配置、曲线和数值记录。
 
@@ -9,6 +9,10 @@ OHR-Small 是一个用于水下 RGB 图像增强的 **307,149 参数**网络。�
 | [v1.0.0](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.0.0) | OHR-Small 基础模型及本机训练、评价流程 | 5 个有参考数据集独立训练和测试，UIEB 权重迁移至 U45、C60 |
 | [v1.0.1](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.0.1) | UIQM、NIQE、URanker 补测 | U45、C60 共 105 对原图与增强图 |
 | [v1.1.0](https://github.com/ZhichengZhang2006/OHR-UIE/tree/v1.1.0) | 精简损失与逐图输出梯度平衡 | UIEB、EUVP-d 各 4 组、每组 16 轮 |
+
+## v1.2.0 恢复表达实验
+
+以相同的父权重和 R3 目标比较低频校正、软收缩和高频邻域残差。诊断阶段、24 轮微调筛选及 64 轮从头验证各有独立结果。当前为实验预发行版，筛选阈值、训练日程和断点恢复方式见 [实验协议](docs/OHR-Recovery-Protocol.md)。
 
 ## v1.1.0 损失精简与自适应训练
 

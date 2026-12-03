@@ -105,7 +105,21 @@ class OHRSmall(nn.Module):
         context = context + self.summary(context)
         return self.fuse(torch.cat((local,resize(context,local.shape[-2:])),1))
 
-    def forward(self, image: Tensor, return_aux: bool = False):
+    def _reliability_gate(self, energy, noise_var, rho):
+        signal = (energy-noise_var).clamp_min(0)
+        score = torch.log(signal+1e-8)-torch.log(noise_var+1e-8)+rho
+        return self.config.q_floor+(1-self.config.q_floor)*torch.sigmoid(score)
+
+    def _recovery_context(self, feature):
+        return None
+
+    def _detail_residual(self, context, band, q, image, log_gain, log_noise_scale, level):
+        return None
+
+    def _low_residual(self, context, low, log_gain, offset):
+        return None
+
+    def forward(self, image: Tensor, return_aux: bool = False, *, spatial: bool = False):
         if image.ndim != 4 or image.shape[1] != 3 or not image.is_floating_point():
             raise ValueError('Expected floating point NCHW RGB in [0,1].')
         image, original_size = pad_to_multiple(image,8)
@@ -135,7 +149,9 @@ class OHRSmall(nn.Module):
             # for textured or heteroscedastic real underwater photographs.
             sigma_ref = ((hh-med).abs().median(dim=2).values/0.67448975).clamp(0.002,0.10)
             restored, q_means = [], []
-            for detail, field in zip(details,fields):
+            context = self._recovery_context(feature)
+            q_fields, residual_energy = [], []
+            for level, (detail, field) in enumerate(zip(details,fields), 1):
                 b,c,_,h,w = detail.shape
                 p = resize(field,(h,w))
                 matrices = (self.config.matrix_row_bound/3)*p[:,:27].reshape(b,3,3,3,h,w).tanh()
@@ -149,9 +165,7 @@ class OHRSmall(nn.Module):
                 noise_var = sigma.square()[:,None]  # same units as orthonormal Haar coefficients
                 energy = F.avg_pool2d(band.reshape(b,9,h,w).square(),3,1,1,
                                       count_include_pad=False).reshape(b,3,3,h,w)
-                signal = (energy-noise_var).clamp_min(0)
-                score = torch.log(signal+1e-8)-torch.log(noise_var+1e-8)+rho
-                q = self.config.q_floor+(1-self.config.q_floor)*torch.sigmoid(score)
+                q = self._reliability_gate(energy, noise_var, rho)
                 if self.config.use_reliability:
                     q = 1-self.reliability_strength*(1-q)
                 else:
@@ -160,20 +174,41 @@ class OHRSmall(nn.Module):
                 # identity bypass is added afterwards, so noise is not reintroduced.
                 reliable = q*band
                 change = (matrices*reliable[:,:,None]).sum(dim=3)
-                restored.append((reliable+change).permute(0,2,1,3,4))
+                restored_band = reliable + change
+                residual = self._detail_residual(context, band, q, image, log_gain,
+                                                 log_noise_scale, level)
+                if residual is not None:
+                    restored_band = restored_band + residual
+                if spatial:
+                    q_fields.append(q)
+                    residual_energy.append(band.new_zeros(b) if residual is None
+                                           else residual.square().flatten(1).sum(1))
+                restored.append(restored_band.permute(0,2,1,3,4))
                 q_means.append(q.mean((1,2,3,4)))
+            low_update = self._low_residual(context, low, log_gain, offset)
+            if low_update is not None:
+                low = low + low_update
             reconstructed = reconstruct(low,restored)
             # Apply affine field AFTER exact IWT; no false commutation assumption.
             output = resize(log_gain,image.shape[-2:]).exp()*reconstructed+resize(offset,image.shape[-2:])
             output = output[...,:original_size[0],:original_size[1]]
         if not return_aux:
             return output
-        return output, {'log_gain':log_gain,'offset':offset,'log_noise_scale':log_noise_scale,
-                        'q_mean':torch.stack(q_means,1),'sigma_ref':sigma_ref}
+        auxiliary = {'log_gain':log_gain,'offset':offset,'log_noise_scale':log_noise_scale,
+                     'q_mean':torch.stack(q_means,1),'sigma_ref':sigma_ref}
+        if spatial:
+            auxiliary.update(q_fields=q_fields, residual_energy=torch.stack(residual_energy, 1),
+                             low_energy=(low.new_zeros(low.shape[0]) if low_update is None
+                                         else low_update.square().flatten(1).sum(1)))
+        return output, auxiliary
 
 
 def build_model(config: dict | ModelConfig | None = None) -> nn.Module:
-    c = config if isinstance(config,ModelConfig) else ModelConfig(**(config or {}))
+    settings = asdict(config) if isinstance(config, ModelConfig) else config or {}
+    if settings.get('name') == 'ohr_recovery':
+        from .recovery import RecoveryConfig, RecoverySmall
+        return RecoverySmall(RecoveryConfig(**settings))
+    c = ModelConfig(**settings)
     if c.name == 'legacy':
         from .legacy_model import MultibandEnhancer
         return MultibandEnhancer()
