@@ -1,0 +1,17 @@
+{
+  "sha256": "148f2678866a91dd3007ed94c0cc9932413ff134bf1de7113137e94c2b8ced6d",
+  "counts": {
+    "train": {
+      "UIEB": 711,
+      "LSUI": 3163,
+      "EUVP-s": 1744,
+      "UFO": 1040
+    },
+    "val": {
+      "UIEB": 89,
+      "LSUI": 418,
+      "EUVP-s": 218,
+      "UFO": 274
+    }
+  }
+}

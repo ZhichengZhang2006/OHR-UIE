@@ -14,3 +14,9 @@
 python -m tools.lodo --cache /home/user/ohr_five_domain_v14/run01 --output /home/user/ohr_lodo_v15/run01
 python -m tools.lodo_report /home/user/ohr_lodo_v15/run01
 ~~~
+
+按本轮 256 像素协议推理时，用对应折的权重和强度参数。省略 --gate 可复现全强度输出。
+
+~~~sh
+python infer.py --checkpoint run01/UIEB/best.pt --gate run01/UIEB/gate.json --input example.jpg --output enhanced.png --resize 256
+~~~
