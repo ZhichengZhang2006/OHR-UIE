@@ -93,7 +93,7 @@ def train(home, cache, splits):
     for epoch in range(1, EPOCHS+1):
         rng = np.random.default_rng(42+epoch)
         order = np.concatenate([rng.choice(splits['train'][d], PER_DOMAIN, replace=False)
-                                for d in DOMAINS])
+                                for d in splits['train']])
         rng.shuffle(order)
         lr = (.001*epoch/3 if epoch <= 3 else .00004 + .00096*(1+math.cos(math.pi*(epoch-4)/60))/2)
         opt.param_groups[0]['lr'] = lr
