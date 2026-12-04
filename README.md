@@ -1,6 +1,10 @@
 # OHR-UIE · OHR-Small
 
-**当前开发版本 `v1.3.0-rc.1`**
+**当前开发版本 `v1.4.0-rc.1`**
+
+同一组权重在五个数据集上测试，等权平均 PSNR 达到 24.551 dB。五库共享模型在四个外部数据集上超过 UIEB 单源模型，UIEB 自身下降 2.496 dB。 [五库实验报告](reports/five_domain/REPORT.md)
+
+**v1.3.0-rc.1**
 
 本版增加亮度、色度和半强度干预。五组条件已在 UIEB 和 DUO 验证集完成评估。半强度保留 59.25% 的 PSNR 增益，总体与小目标检测 AP 均低于预设门槛。 [实验报告](reports/components/REPORT.md)
 

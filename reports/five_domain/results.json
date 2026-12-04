@@ -1,0 +1,274 @@
+{
+  "datasets": {
+    "UIEB": {
+      "raw": {
+        "n": 89,
+        "mean": {
+          "psnr_db": 17.036402306620673,
+          "ssim_gaussian11": 0.7612623782490656,
+          "deltae00": 16.324802014785014
+        },
+        "clean_n": 89,
+        "clean_mean": {
+          "psnr_db": 17.036402306620673,
+          "ssim_gaussian11": 0.7612623782490656,
+          "deltae00": 16.324802014785014
+        }
+      },
+      "UIEB_only": {
+        "n": 89,
+        "mean": {
+          "psnr_db": 23.86346365405664,
+          "ssim_gaussian11": 0.9119417946045708,
+          "deltae00": 8.234570389298918
+        },
+        "clean_n": 89,
+        "clean_mean": {
+          "psnr_db": 23.86346365405664,
+          "ssim_gaussian11": 0.9119417946045708,
+          "deltae00": 8.234570389298918
+        }
+      },
+      "shared": {
+        "n": 89,
+        "mean": {
+          "psnr_db": 21.367551963252772,
+          "ssim_gaussian11": 0.8773085625048794,
+          "deltae00": 10.637058283508127
+        },
+        "clean_n": 89,
+        "clean_mean": {
+          "psnr_db": 21.367551963252772,
+          "ssim_gaussian11": 0.8773085625048794,
+          "deltae00": 10.637058283508127
+        }
+      }
+    },
+    "LSUI": {
+      "raw": {
+        "n": 428,
+        "mean": {
+          "psnr_db": 17.985305785749112,
+          "ssim_gaussian11": 0.7891005329627927,
+          "deltae00": 16.785626678698954
+        },
+        "clean_n": 428,
+        "clean_mean": {
+          "psnr_db": 17.985305785749112,
+          "ssim_gaussian11": 0.7891005329627927,
+          "deltae00": 16.785626678698954
+        }
+      },
+      "UIEB_only": {
+        "n": 428,
+        "mean": {
+          "psnr_db": 21.517290170466065,
+          "ssim_gaussian11": 0.8569127057779408,
+          "deltae00": 11.276003429834002
+        },
+        "clean_n": 428,
+        "clean_mean": {
+          "psnr_db": 21.517290170466065,
+          "ssim_gaussian11": 0.8569127057779408,
+          "deltae00": 11.276003429834002
+        }
+      },
+      "shared": {
+        "n": 428,
+        "mean": {
+          "psnr_db": 25.88764917484506,
+          "ssim_gaussian11": 0.902073089449503,
+          "deltae00": 6.9319765597567935
+        },
+        "clean_n": 428,
+        "clean_mean": {
+          "psnr_db": 25.88764917484506,
+          "ssim_gaussian11": 0.902073089449503,
+          "deltae00": 6.9319765597567935
+        }
+      }
+    },
+    "EUVP-s": {
+      "raw": {
+        "n": 219,
+        "mean": {
+          "psnr_db": 20.72739831577963,
+          "ssim_gaussian11": 0.8196149771771081,
+          "deltae00": 13.009775570892272
+        },
+        "clean_n": 219,
+        "clean_mean": {
+          "psnr_db": 20.72739831577963,
+          "ssim_gaussian11": 0.8196149771771081,
+          "deltae00": 13.009775570892272
+        }
+      },
+      "UIEB_only": {
+        "n": 219,
+        "mean": {
+          "psnr_db": 19.855356818915038,
+          "ssim_gaussian11": 0.8070439654989829,
+          "deltae00": 11.552175555810738
+        },
+        "clean_n": 219,
+        "clean_mean": {
+          "psnr_db": 19.855356818915038,
+          "ssim_gaussian11": 0.8070439654989829,
+          "deltae00": 11.552175555810738
+        }
+      },
+      "shared": {
+        "n": 219,
+        "mean": {
+          "psnr_db": 26.872793518022437,
+          "ssim_gaussian11": 0.8782486752945671,
+          "deltae00": 5.598550466900872
+        },
+        "clean_n": 219,
+        "clean_mean": {
+          "psnr_db": 26.872793518022437,
+          "ssim_gaussian11": 0.8782486752945671,
+          "deltae00": 5.598550466900872
+        }
+      }
+    },
+    "EUVP-d": {
+      "raw": {
+        "n": 555,
+        "mean": {
+          "psnr_db": 15.821493656412093,
+          "ssim_gaussian11": 0.8177704123991124,
+          "deltae00": 21.274836178870647
+        },
+        "clean_n": 555,
+        "clean_mean": {
+          "psnr_db": 15.821493656412093,
+          "ssim_gaussian11": 0.8177704123991124,
+          "deltae00": 21.274836178870647
+        }
+      },
+      "UIEB_only": {
+        "n": 555,
+        "mean": {
+          "psnr_db": 18.186787994573,
+          "ssim_gaussian11": 0.8398419709458261,
+          "deltae00": 16.639119882804685
+        },
+        "clean_n": 555,
+        "clean_mean": {
+          "psnr_db": 18.186787994573,
+          "ssim_gaussian11": 0.8398419709458261,
+          "deltae00": 16.639119882804685
+        }
+      },
+      "shared": {
+        "n": 555,
+        "mean": {
+          "psnr_db": 22.246730743143917,
+          "ssim_gaussian11": 0.9067378643552366,
+          "deltae00": 11.832076788460792
+        },
+        "clean_n": 555,
+        "clean_mean": {
+          "psnr_db": 22.246730743143917,
+          "ssim_gaussian11": 0.9067378643552366,
+          "deltae00": 11.832076788460792
+        }
+      }
+    },
+    "UFO": {
+      "raw": {
+        "n": 120,
+        "mean": {
+          "psnr_db": 20.81505143329026,
+          "ssim_gaussian11": 0.8076357695801397,
+          "deltae00": 12.864354717582883
+        },
+        "clean_n": 120,
+        "clean_mean": {
+          "psnr_db": 20.81505143329026,
+          "ssim_gaussian11": 0.8076357695801397,
+          "deltae00": 12.864354717582883
+        }
+      },
+      "UIEB_only": {
+        "n": 120,
+        "mean": {
+          "psnr_db": 19.380970263555273,
+          "ssim_gaussian11": 0.7775038959648359,
+          "deltae00": 12.55988152548658
+        },
+        "clean_n": 120,
+        "clean_mean": {
+          "psnr_db": 19.380970263555273,
+          "ssim_gaussian11": 0.7775038959648359,
+          "deltae00": 12.55988152548658
+        }
+      },
+      "shared": {
+        "n": 120,
+        "mean": {
+          "psnr_db": 26.380964886901953,
+          "ssim_gaussian11": 0.8559928268294362,
+          "deltae00": 5.928751930058493
+        },
+        "clean_n": 120,
+        "clean_mean": {
+          "psnr_db": 26.380964886901953,
+          "ssim_gaussian11": 0.8559928268294362,
+          "deltae00": 5.928751930058493
+        }
+      }
+    }
+  },
+  "checkpoint_sha256": "4d2ede11f272cbcf850b4213ccb4ce791d8e641557c90fb6cb7686252b266a05",
+  "epoch": 60,
+  "parent_sha256": "fc0d22ee68310095320259d9a51bdcbc1de3a8a7985cbefbb4817e3187d34981",
+  "source_sha256": "d1c80e5dfcb2257579ab9120119cbc255f0b44bf86863284c6ce66be11a36a12",
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.31",
+    "torch": "2.4.0+cu121",
+    "torch_cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "vram_bytes": 42298834944,
+    "capability": [
+      8,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "counts": {
+    "train": {
+      "UIEB": 711,
+      "LSUI": 3163,
+      "EUVP-s": 1744,
+      "EUVP-d": 4415,
+      "UFO": 1040
+    },
+    "val": {
+      "UIEB": 89,
+      "LSUI": 418,
+      "EUVP-s": 218,
+      "EUVP-d": 550,
+      "UFO": 274
+    },
+    "test": {
+      "UIEB": 89,
+      "LSUI": 428,
+      "EUVP-s": 219,
+      "EUVP-d": 555,
+      "UFO": 120
+    }
+  }
+}

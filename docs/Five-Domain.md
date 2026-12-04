@@ -7,3 +7,11 @@
 固定种子 42。每轮每库均匀无放回抽 256 对，五库混合后打乱，随机水平翻转；共 64 轮、81920 次样本曝光。使用 R3、AdamW、学习率 0.001 至 0.00004、3 轮预热、BF16，批次 8、微批次 4。从第 12 轮起每 4 轮检查一次，用五库验证集逐库平均 PSNR 的算术平均选择唯一 checkpoint。
 
 逐库报告原图、UIEB 权重与共享权重的逐图平均 PSNR、Gaussian11 SSIM、CIEDE2000。主要判断是五库各自相对原图的改善及最弱域表现。共享训练检验覆盖五个已知域的能力，UIEB 权重的四个外部测试则检验单源迁移。
+
+## 运行
+
+在仓库根目录执行，prior 指向已有五库冻结清单和 UIEB 父权重所在目录，output 指向新运行目录。训练和测试共用一个入口，保存最佳权重、训练历史、审计记录和逐图指标。
+
+~~~sh
+python -m tools.five_domain --prior /home/user/ohr_recovery_20261204 --data /home/user/UnderWaterDataset --output /home/user/ohr_five_domain_v14/reproduction
+~~~
