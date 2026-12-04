@@ -1,0 +1,37 @@
+{
+  "raw": {
+    "mean_psnr_gain": 0.0,
+    "image_bootstrap_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "full": {
+    "mean_psnr_gain": 5.505017055431166,
+    "image_bootstrap_ci95": [
+      4.125823688197089,
+      6.761531742652198
+    ]
+  },
+  "half": {
+    "mean_psnr_gain": 3.261512279873986,
+    "image_bootstrap_ci95": [
+      2.3617349116936,
+      3.981733060796219
+    ]
+  },
+  "luminance": {
+    "mean_psnr_gain": 2.0089872664243837,
+    "image_bootstrap_ci95": [
+      1.1336874238449604,
+      2.7650869916009175
+    ]
+  },
+  "chroma": {
+    "mean_psnr_gain": 1.0888758571942092,
+    "image_bootstrap_ci95": [
+      0.09757064298479803,
+      1.903035167138283
+    ]
+  }
+}
