@@ -85,6 +85,26 @@ def validation(model, cache, split):
     return values
 
 
+def train_epoch(model, opt, cache, order, rng, epoch, lr):
+    opt.param_groups[0]['lr'] = lr
+    model.set_reliability_strength(min(1., max(0., (epoch-3)/8)))
+    model.train()
+    total = 0.
+    for batch_idx, (x, target) in enumerate(batches(cache, order, True, rng)):
+        opt.zero_grad(set_to_none=True)
+        for xx, tt in zip(x.split(4), target.split(4)):
+            with torch.autocast('cuda', dtype=torch.bfloat16):
+                y, aux = model(xx, return_aux=True)
+            loss, _ = compute_loss(y.float(), tt, xx, aux, {'name':'minimal','mode':'adaptive','grad_floor':1e-12})
+            if epoch == 1 and batch_idx == 0 and (y.shape != tt.shape or not loss.isfinite()):
+                raise ValueError('First batch has an invalid output shape or nonfinite loss.')
+            (loss * .5).backward()
+            total += loss.detach().item()*len(xx)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 5., error_if_nonfinite=True)
+        opt.step()
+    return total / len(order)
+
+
 def train(home, cache, splits):
     seed_everything(42)
     model = build_model().cuda()
@@ -96,21 +116,8 @@ def train(home, cache, splits):
                                 for d in splits['train']])
         rng.shuffle(order)
         lr = (.001*epoch/3 if epoch <= 3 else .00004 + .00096*(1+math.cos(math.pi*(epoch-4)/60))/2)
-        opt.param_groups[0]['lr'] = lr
-        model.set_reliability_strength(min(1., max(0., (epoch-3)/8)))
-        model.train()
-        total = 0.
-        for x, target in batches(cache, order, True, rng):
-            opt.zero_grad(set_to_none=True)
-            for xx, tt in zip(x.split(4), target.split(4)):
-                with torch.autocast('cuda', dtype=torch.bfloat16):
-                    y, aux = model(xx, return_aux=True)
-                loss, _ = compute_loss(y.float(), tt, xx, aux, {'name':'minimal','mode':'adaptive','grad_floor':1e-12})
-                (loss * .5).backward()
-                total += loss.detach().item()*len(xx)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 5., error_if_nonfinite=True)
-            opt.step()
-        record = dict(epoch=epoch, lr=lr, loss=total/len(order))
+        loss = train_epoch(model, opt, cache, order, rng, epoch, lr)
+        record = dict(epoch=epoch, lr=lr, loss=loss)
         if epoch >= 12 and epoch % 4 == 0:
             scores = validation(model, cache, splits['val'])
             macro = float(np.mean(list(scores.values())))

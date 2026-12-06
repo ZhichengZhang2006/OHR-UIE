@@ -33,6 +33,8 @@ class ModelConfig:
     use_cross_channel: bool = True
     use_gain_condition: bool = True
     use_noise_adaptation: bool = True
+    gain_blind_q: bool = False
+    spatial_mean_q: bool = False
 
     def __post_init__(self):
         if self.width % 8 or self.width < 16:
@@ -138,7 +140,12 @@ class OHRSmall(nn.Module):
         for level in range(3):
             scale = feature.new_full((image.shape[0],1,*feature.shape[-2:]), level/2)
             conditioning = torch.cat((condition,offset,log_noise_scale),1).to(feature.dtype)
-            fields.append(self.band_head(torch.cat((feature,conditioning,scale),1)).float())
+            field = self.band_head(torch.cat((feature, conditioning, scale), 1)).float()
+            if self.config.gain_blind_q:
+                neutral = torch.cat((torch.zeros_like(conditioning[:, :3]), conditioning[:, 3:]), 1)
+                rho = self.band_head(torch.cat((feature, neutral, scale), 1))[:, 27:].float()
+                field = torch.cat((field[:, :27], rho), 1)
+            fields.append(field)
         # DWT, statistics, bounded coefficients and IWT are always evaluated in FP32.
         with torch.autocast(device_type=image.device.type, enabled=False):
             image = image.float()
@@ -172,6 +179,8 @@ class OHRSmall(nn.Module):
                     q = torch.ones_like(q)
                 # Suppress coefficients BEFORE cross-channel mixing. No full-image
                 # identity bypass is added afterwards, so noise is not reintroduced.
+                if self.config.spatial_mean_q:
+                    q = q.mean(dim=(-2, -1), keepdim=True).expand_as(q)
                 reliable = q*band
                 change = (matrices*reliable[:,:,None]).sum(dim=3)
                 restored_band = reliable + change
