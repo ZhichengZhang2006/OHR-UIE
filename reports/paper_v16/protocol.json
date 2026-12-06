@@ -1,0 +1,76 @@
+{
+  "commit": "88e064be10247a750bfd43a9410d008659c963e6",
+  "seed": 42,
+  "archive": "/home/user/ohr_five_domain_v14/run01",
+  "counts": {
+    "train": {
+      "UIEB": 711,
+      "LSUI": 3163,
+      "EUVP-s": 1744,
+      "EUVP-d": 4415,
+      "UFO": 1040
+    },
+    "val": {
+      "UIEB": 89,
+      "LSUI": 418,
+      "EUVP-s": 218,
+      "EUVP-d": 550,
+      "UFO": 274
+    }
+  },
+  "archive_manifests": {
+    "UIEB/test": "8eabec0c7a92105e8c1599fbc7244096926f1ed0706380a09cab37417e256bcd",
+    "UIEB/val": "782760eb4c71a8fdae7c819be46d10c275288320b8283dd5d1bcd9b79f57287d",
+    "UIEB/train": "9aa3e76a0217cf8e1898ab1636845d6dd7e486b5f92d506c60083ede76063bbe",
+    "LSUI/test": "869b9d954b51702111208eacd3cada3dc58651534c7ff4baa5098fa4996c65e6",
+    "LSUI/val": "19fc0371c7690fd9b7347c49e4950bef579eff43f6ab5c9b031d48977f92b6ad",
+    "LSUI/train": "ceae754093ec1795fa38cf04efb1e8dd8efccf10639811d3904091a6231b11eb",
+    "EUVP-s/test": "10158b43c5241ee6b61454716d13268d04be4c6db21ea2124f67e8ecbf612a05",
+    "EUVP-s/val": "4e919b84a71f6a7b1a22142fcf2ff6eb58a1dd081e2244ad1d26cfa8a8cc577e",
+    "EUVP-s/train": "bc352c3333d8c075b4f80b5b8833a075319c229c4a492345dff5b25fb34d953e",
+    "EUVP-d/test": "517cb255a9c8bc1cfaeb55a78d65bef275469f5c77d0f33a57d50eb5a9c58e77",
+    "EUVP-d/val": "426e005e4687a8abbcbdbcd678906034614042ffba2dfc2b86dbc5b01207646f",
+    "EUVP-d/train": "dab945c9982491f4474945aa2d58e538f3546012d86f70da525248cb1ae4e4d9",
+    "UFO/test": "373eaad76034e1c2e74b7313705ade88c3a5db0e4182be3182ac05e80d686d09",
+    "UFO/val": "871b4ed3eb016579d7d9576180a611df04fd5d35244841eca478b1bfcde21a2c",
+    "UFO/train": "663dfaaf605e8c6560a2336bc4052ef070f3a1b63c982243c7e6f36ffe916f5a"
+  },
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.31",
+    "torch": "2.4.0+cu121",
+    "torch_cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "vram_bytes": 42298834944,
+    "capability": [
+      8,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "thresholds": {
+    "cast": 0.7551525098838002,
+    "edge": [
+      0.008768906816840172,
+      0.03286328539252281
+    ]
+  },
+  "loss": [
+    "Charbonnier",
+    "Box5 SSIM with per-image output-gradient balancing"
+  ],
+  "schedule": 256,
+  "batch": 8,
+  "microbatch": 4,
+  "amp": "bf16"
+}
