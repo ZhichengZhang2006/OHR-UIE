@@ -98,10 +98,10 @@ def score(checkpoint, path, cache, split, rows, thresholds):
     os.replace(temporary, path)
 
 
-def fit(mode, end, out, cache, splits):
+def fit(mode, end, out, cache, splits, seed=SEED):
     out.mkdir(exist_ok=True)
     last_path = out/'last.pt'
-    seed_everything(SEED)
+    seed_everything(seed)
     model = build_model(MODES[mode]).cuda()
     parameters = sum(p.numel() for p in model.parameters())
     assert parameters == 307149
@@ -113,7 +113,7 @@ def fit(mode, end, out, cache, splits):
     seconds = 0.
     if last_path.exists():
         last = torch.load(last_path, map_location='cpu', weights_only=True)
-        if last['mode'] != mode or last['end'] != end:
+        if last['mode'] != mode or last['end'] != end or last.get('seed', SEED) != seed:
             raise ValueError('Resume configuration differs.')
         model.load_state_dict(last['model'])
         opt.load_state_dict(last['optimizer'])
@@ -123,7 +123,7 @@ def fit(mode, end, out, cache, splits):
         seconds = last['seconds']
     for epoch in range(len(history)+1, end+1):
         start = time.monotonic()
-        rng = np.random.default_rng(SEED + epoch)
+        rng = np.random.default_rng(seed + epoch)
         picks = {d:rng.choice(splits['train'][d], PER_DOMAIN, replace=False) for d in DOMAINS}
         for d, ids in picks.items():
             seen[d].update(ids.tolist())
@@ -153,7 +153,7 @@ def fit(mode, end, out, cache, splits):
         history.append(record)
         if epoch % 4 == 0 or window or epoch == 1:
             atomic_save(dict(model=model.state_dict(), optimizer=opt.state_dict(), mode=mode,
-                             end=end, history=history, seen={d:sorted(v) for d,v in seen.items()},
+                             end=end, seed=seed, history=history, seen={d:sorted(v) for d,v in seen.items()},
                              best=best, seconds=seconds), last_path)
             write_atomic(out/'progress.json', dict(last=record, updates=epoch*160,
                                                    train_seconds=seconds, best=best))

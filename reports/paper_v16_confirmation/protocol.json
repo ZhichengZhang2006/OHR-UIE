@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.31",
+    "torch": "2.4.0+cu121",
+    "torch_cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "vram_bytes": 42298834944,
+    "capability": [
+      8,
+      0
+    ],
+    "bf16": true,
+    "architectures": [
+      "sm_50",
+      "sm_60",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "second_seed": 43,
+  "budget": 256,
+  "first_seed": 42,
+  "first_run": "run01",
+  "archive": "/home/user/ohr_five_domain_v14/run01",
+  "reuse_archived_test": [
+    "v1.4 shared",
+    "raw"
+  ],
+  "thresholds": {
+    "cast": 0.7551525098838002,
+    "edge": [
+      0.008768906816840172,
+      0.03286328539252281
+    ]
+  }
+}
