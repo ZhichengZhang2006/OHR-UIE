@@ -1,0 +1,27 @@
+{
+  "UIEB": {
+    "exposures": 65536,
+    "unique_ids": 711,
+    "eligible": 711
+  },
+  "LSUI": {
+    "exposures": 65536,
+    "unique_ids": 3163,
+    "eligible": 3163
+  },
+  "EUVP-s": {
+    "exposures": 65536,
+    "unique_ids": 1744,
+    "eligible": 1744
+  },
+  "EUVP-d": {
+    "exposures": 65536,
+    "unique_ids": 4415,
+    "eligible": 4415
+  },
+  "UFO": {
+    "exposures": 65536,
+    "unique_ids": 1040,
+    "eligible": 1040
+  }
+}
