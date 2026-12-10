@@ -21,3 +21,6 @@ venv/
 *.pth
 *.ckpt
 *.tmp
+*.zip
+/runs_v2/
+/datasets_packed/
