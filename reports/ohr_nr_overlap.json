@@ -1,0 +1,756 @@
+{
+  "method": "SHA-256 of EXIF-normalized RGB after bilinear resize to 256x256, both paired roles",
+  "limitation": "Exact matches only. Near duplicates and adjacent frames may remain.",
+  "joint_index_sha256": "a5b89d328d907696b31d131323518566314808be30dc29bab65e35407d41d26b",
+  "paired_rows": 14033,
+  "within_nr_duplicates": [],
+  "datasets": {
+    "CH60": {
+      "total": 60,
+      "overlap_by_split": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      },
+      "overlap_any": 0,
+      "unmatched": 60,
+      "manifest_sha256": "6f69d50adf226042561b5a7664164fe6a4fba5cf41063195149ca87859683fbd",
+      "matches": {}
+    },
+    "EUVP": {
+      "total": 330,
+      "overlap_by_split": {
+        "train": 67,
+        "val": 18,
+        "test": 3
+      },
+      "overlap_any": 88,
+      "unmatched": 242,
+      "manifest_sha256": "30a06a77d1945af06a06dc5d97493a83d1453f185b760ad5b0f13874e7edcc46",
+      "matches": {
+        "test_9005up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o587",
+            "role": "input"
+          }
+        ],
+        "test_9007up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o589",
+            "role": "input"
+          }
+        ],
+        "test_9018up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u259",
+            "role": "input"
+          }
+        ],
+        "test_9024up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u296",
+            "role": "input"
+          }
+        ],
+        "test_9026up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u583",
+            "role": "input"
+          }
+        ],
+        "test_9031up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o216",
+            "role": "input"
+          }
+        ],
+        "test_9035up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u158",
+            "role": "input"
+          }
+        ],
+        "test_9036up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u646",
+            "role": "input"
+          }
+        ],
+        "test_9041up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o559",
+            "role": "input"
+          }
+        ],
+        "test_9055up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u152",
+            "role": "input"
+          }
+        ],
+        "test_9079up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_o623",
+            "role": "input"
+          }
+        ],
+        "test_9081up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u647",
+            "role": "input"
+          }
+        ],
+        "test_9082up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o402",
+            "role": "input"
+          }
+        ],
+        "test_9089up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f166",
+            "role": "input"
+          }
+        ],
+        "test_9092up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u122",
+            "role": "input"
+          }
+        ],
+        "test_9097up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u404",
+            "role": "input"
+          }
+        ],
+        "test_9104up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f261",
+            "role": "input"
+          }
+        ],
+        "test_9105up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o196",
+            "role": "input"
+          }
+        ],
+        "test_9108up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f231",
+            "role": "input"
+          }
+        ],
+        "test_9113up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f229",
+            "role": "input"
+          }
+        ],
+        "test_9118up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f523",
+            "role": "input"
+          }
+        ],
+        "test_9120up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f591",
+            "role": "input"
+          }
+        ],
+        "test_9121up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f555",
+            "role": "input"
+          }
+        ],
+        "test_9122up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o604",
+            "role": "input"
+          }
+        ],
+        "test_9123up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o591",
+            "role": "input"
+          }
+        ],
+        "test_9124up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_f497",
+            "role": "input"
+          }
+        ],
+        "test_9127up.jpg": [
+          {
+            "split": "test",
+            "domain": "UFO",
+            "id": "set_f46",
+            "role": "input"
+          }
+        ],
+        "test_9133up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f307",
+            "role": "input"
+          }
+        ],
+        "test_9138up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u586",
+            "role": "input"
+          }
+        ],
+        "test_9139up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u574",
+            "role": "input"
+          }
+        ],
+        "test_9145up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o640",
+            "role": "input"
+          }
+        ],
+        "test_9146up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o625",
+            "role": "input"
+          }
+        ],
+        "test_9148up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f325",
+            "role": "input"
+          }
+        ],
+        "test_9155up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o563",
+            "role": "input"
+          }
+        ],
+        "test_9161up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u426",
+            "role": "input"
+          }
+        ],
+        "test_9163up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u201",
+            "role": "input"
+          }
+        ],
+        "test_9164up.jpg": [
+          {
+            "split": "train",
+            "domain": "LSUI",
+            "id": "2588",
+            "role": "input"
+          },
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f459",
+            "role": "input"
+          }
+        ],
+        "test_9165up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u603",
+            "role": "input"
+          }
+        ],
+        "test_9166up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u176",
+            "role": "input"
+          }
+        ],
+        "test_9167up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u345",
+            "role": "input"
+          }
+        ],
+        "test_9173up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o460",
+            "role": "input"
+          }
+        ],
+        "test_9185up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o637",
+            "role": "input"
+          }
+        ],
+        "test_9190up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_o415",
+            "role": "input"
+          }
+        ],
+        "test_9191up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f566",
+            "role": "input"
+          }
+        ],
+        "test_9195up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_o276",
+            "role": "input"
+          }
+        ],
+        "test_9196up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u540",
+            "role": "input"
+          }
+        ],
+        "test_9201up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_f256",
+            "role": "input"
+          }
+        ],
+        "test_9202up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u341",
+            "role": "input"
+          }
+        ],
+        "test_9208up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o272",
+            "role": "input"
+          }
+        ],
+        "test_9211up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_o287",
+            "role": "input"
+          }
+        ],
+        "test_9213up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f259",
+            "role": "input"
+          }
+        ],
+        "test_9214up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u333",
+            "role": "input"
+          }
+        ],
+        "test_9215up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f312",
+            "role": "input"
+          }
+        ],
+        "test_9216up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u526",
+            "role": "input"
+          }
+        ],
+        "test_9217up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f211",
+            "role": "input"
+          }
+        ],
+        "test_9225up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u379",
+            "role": "input"
+          }
+        ],
+        "test_9227up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u445",
+            "role": "input"
+          }
+        ],
+        "test_9229up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_u222",
+            "role": "input"
+          }
+        ],
+        "test_9232up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o335",
+            "role": "input"
+          }
+        ],
+        "test_9234up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o487",
+            "role": "input"
+          }
+        ],
+        "test_9237up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u571",
+            "role": "input"
+          }
+        ],
+        "test_9240up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o227",
+            "role": "input"
+          }
+        ],
+        "test_9247up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u634",
+            "role": "input"
+          }
+        ],
+        "test_9253up.jpg": [
+          {
+            "split": "test",
+            "domain": "UFO",
+            "id": "set_f38",
+            "role": "input"
+          }
+        ],
+        "test_9254up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f539",
+            "role": "input"
+          }
+        ],
+        "test_9258up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u346",
+            "role": "input"
+          }
+        ],
+        "test_9264up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u465",
+            "role": "input"
+          }
+        ],
+        "test_9266up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o281",
+            "role": "input"
+          }
+        ],
+        "test_9269up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o573",
+            "role": "input"
+          }
+        ],
+        "test_9272up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o157",
+            "role": "input"
+          }
+        ],
+        "test_9274up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_f339",
+            "role": "input"
+          }
+        ],
+        "test_9276up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_o636",
+            "role": "input"
+          }
+        ],
+        "test_9279up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u251",
+            "role": "input"
+          }
+        ],
+        "test_9284up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u459",
+            "role": "input"
+          }
+        ],
+        "test_9288up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o524",
+            "role": "input"
+          }
+        ],
+        "test_9289up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o297",
+            "role": "input"
+          }
+        ],
+        "test_9294up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u326",
+            "role": "input"
+          }
+        ],
+        "test_9296up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f496",
+            "role": "input"
+          }
+        ],
+        "test_9299up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o425",
+            "role": "input"
+          }
+        ],
+        "test_9300up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u464",
+            "role": "input"
+          }
+        ],
+        "test_9301up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u559",
+            "role": "input"
+          }
+        ],
+        "test_9309up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_f587",
+            "role": "input"
+          }
+        ],
+        "test_9311up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u243",
+            "role": "input"
+          }
+        ],
+        "test_9312up.jpg": [
+          {
+            "split": "val",
+            "domain": "UFO",
+            "id": "set_f505",
+            "role": "input"
+          }
+        ],
+        "test_9315up.jpg": [
+          {
+            "split": "test",
+            "domain": "UFO",
+            "id": "set_u2",
+            "role": "input"
+          }
+        ],
+        "test_9318up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_u373",
+            "role": "input"
+          }
+        ],
+        "test_9328up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o275",
+            "role": "input"
+          }
+        ],
+        "test_9330up.jpg": [
+          {
+            "split": "train",
+            "domain": "UFO",
+            "id": "set_o632",
+            "role": "input"
+          }
+        ]
+      }
+    },
+    "U45": {
+      "total": 45,
+      "overlap_by_split": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      },
+      "overlap_any": 0,
+      "unmatched": 45,
+      "manifest_sha256": "9e8b3c5432309fd93cb09c6d845400206967fd155e25a976eef81e7766a9598e",
+      "matches": {}
+    }
+  }
+}

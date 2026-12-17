@@ -1,8 +1,8 @@
 # OHR-UIE · OHR-Small / OHR-v2
 
-**v2.0.1 五域联合训练基线** · [复现说明](versions/v2.0.1/README.md) · [训练与评测](reports/v2_joint_20261217/REPORT.md) · [v2 架构](versions/v2.0.0/README.md)
+**v2.1.0-rc.1 抗噪微调候选** · [复现说明](versions/v2.1.0-rc.1/README.md) · [同轮次对照](reports/v21_20261217/REPORT.md) · [v2.0.1 基线](versions/v2.0.1/README.md) · [研究目标](docs/OHR-Research-Goals.md)
 
-344,152 参数，单套权重，五域等权 PSNR 26.516 dB。以下 v1.6 记录保留作历史比较。
+344,152 参数，单套权重。五域常规 PSNR 从 26.516 变为 26.503 dB，15/255 合成噪声下提高 2.632 dB。以下 v1.6 记录保留作历史比较。
 
 第一次接手本项目，请依次阅读 [从零接手指南](docs/AI_START_HERE.md)、[完整版本索引](docs/VERSION_HISTORY.md) 与所需版本的独立 README。每个版本入口保留当时的完整源码快照，`versions/` 则提供统一格式的模块、训练协议、结果和证据边界说明。项目只有 OHR-UIE 一条版本线；LAUD-UIE 与 Multiband-UIE 的实验不属于本仓库。
 

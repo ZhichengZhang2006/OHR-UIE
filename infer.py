@@ -17,15 +17,25 @@ def main():
     p.add_argument('--checkpoint',required=True);p.add_argument('--input',required=True);p.add_argument('--output',required=True)
     p.add_argument('--device',default='auto');p.add_argument('--amp',default='off',choices=['auto','bf16','fp16','off'])
     p.add_argument('--resize',type=int,default=0,help='0 preserves geometry; >0 forces square images.')
-    p.add_argument('--legacy',action='store_true');p.add_argument('--cpu-threads',type=int,default=4)
+    version = p.add_mutually_exclusive_group()
+    version.add_argument('--legacy', action='store_true')
+    version.add_argument('--v2', action='store_true', help='Use OHR v2.0 or v2.1 EMA weights')
+    p.add_argument('--cpu-threads',type=int,default=4)
     p.add_argument('--gate', type=Path, help='Optional source-calibrated gate.json paired with this checkpoint.')
     a=p.parse_args();device=select_device(a.device);amp=select_amp(a.amp,device)
     if device.type=='cpu':torch.set_num_threads(a.cpu_threads)
-    model,_=load_checkpoint(a.checkpoint,device,a.legacy)
+    if a.v2:
+        if a.gate:
+            p.error('--gate is for v1 checkpoints only')
+        from ohr_v2.evaluate import load_ohr_v2_ckpt
+        model, _ = load_ohr_v2_ckpt(Path(a.checkpoint))
+        model.to(device).eval()
+    else:
+        model,_=load_checkpoint(a.checkpoint,device,a.legacy)
     gate = json.loads(a.gate.read_text(encoding='utf-8')) if a.gate else None
     src,out=Path(a.input).resolve(),Path(a.output).resolve()
     if src==out or (src.is_dir() and src in out.parents):raise ValueError('Output must be outside input tree.')
-    if not isinstance(model,OHRSmall) and not a.resize:raise ValueError('Original model: use --resize 256.')
+    if not a.v2 and not isinstance(model,OHRSmall) and not a.resize:raise ValueError('Original model: use --resize 256.')
     if src.is_file():pairs=[(src,out)]
     elif src.is_dir():
         pairs=[(f,out/f.relative_to(src).with_suffix('.png')) for f in sorted(src.rglob('*')) if f.suffix.lower() in IMAGE_SUFFIXES]
