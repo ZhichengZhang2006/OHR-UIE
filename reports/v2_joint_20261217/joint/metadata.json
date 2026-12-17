@@ -1,0 +1,43 @@
+{
+  "mode": "joint",
+  "dataset": null,
+  "held_out": null,
+  "active_domains": [
+    "UIEB",
+    "LSUI",
+    "UFO",
+    "EUVP-s",
+    "EUVP-d"
+  ],
+  "ablation": "full",
+  "parameters": 344152,
+  "epochs": 160,
+  "batch_size": 16,
+  "samples_per_domain": 1024,
+  "use_domain_rand": true,
+  "seed": 42,
+  "arguments": {
+    "mode": "joint",
+    "dataset": null,
+    "held_out": null,
+    "ablation": "full",
+    "data_root": "/home/user/ohr_v2_joint_20261217/data",
+    "run_dir": "/home/user/ohr_v2_joint_20261217/joint",
+    "epochs": 160,
+    "samples_per_domain": 1024,
+    "batch_size": 16,
+    "num_workers": 2,
+    "side": 256,
+    "lr": 0.0005,
+    "min_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "grad_clip": 5.0,
+    "ema_decay": 0.999,
+    "val_every": 5,
+    "seed": 42,
+    "no_domain_rand": false,
+    "max_steps_per_epoch": 0
+  },
+  "torch": "2.4.0+cu121",
+  "device": "NVIDIA A100-PCIE-40GB"
+}

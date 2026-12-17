@@ -135,6 +135,9 @@ def main() -> None:
     parser.add_argument("--no-domain-rand", action="store_true")
     parser.add_argument("--max-steps-per-epoch", type=int, default=0, help="Optional cap for quick smoke tests")
     args = parser.parse_args()
+    indexed = (Path(args.data_root) / "joint_index.json").is_file()
+    if indexed and args.mode != "joint":
+        parser.error("The joint cache has no held-out-domain exclusion. Use joint mode only.")
 
     seed_all(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -169,7 +172,8 @@ def main() -> None:
         num_workers=args.num_workers,
         pin_memory=True,
         drop_last=True,
-        persistent_workers=(args.num_workers > 0),
+        # Each epoch must see the new schedule set in the parent dataset.
+        persistent_workers=False,
     )
     val_loaders = build_val_loaders(
         args.data_root,
@@ -233,6 +237,9 @@ def main() -> None:
         "samples_per_domain": args.samples_per_domain,
         "use_domain_rand": use_domain_rand,
         "seed": args.seed,
+        "arguments": vars(args) | {"run_dir": str(args.run_dir)},
+        "torch": torch.__version__,
+        "device": torch.cuda.get_device_name() if device.type == "cuda" else "cpu",
     }
     (args.run_dir / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
@@ -244,9 +251,12 @@ def main() -> None:
         running: Dict[str, float] = {}
         steps_ep = 0
 
-        for step_idx, (raw, target, _, _) in enumerate(train_loader):
+        emitted = []
+        for step_idx, (raw, target, domains, names) in enumerate(train_loader):
             if args.max_steps_per_epoch > 0 and step_idx >= args.max_steps_per_epoch:
                 break
+            if indexed:
+                emitted.extend(zip(domains, names))
             raw = raw.to(device, non_blocking=True)
             target = target.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
@@ -260,7 +270,7 @@ def main() -> None:
 
             loss, stats = criterion(pred, target, aux)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip, error_if_nonfinite=True)
             optimizer.step()
             scheduler.step()
             global_step += 1
@@ -272,6 +282,13 @@ def main() -> None:
                 running[k] = running.get(k, 0.0) + v
 
         train_sec = time.perf_counter() - t0
+        if indexed:
+            expected = [(active_domains[d], train_ds.datasets[d].pairs[i][0])
+                        for d, i in train_ds._schedule[:len(emitted)]]
+            if emitted != expected or len(emitted) != steps_per_ep * args.batch_size:
+                raise RuntimeError("DataLoader sample IDs differ from the epoch schedule")
+            with (args.run_dir / "samples.jsonl").open("a", encoding="utf8") as stream:
+                stream.write(json.dumps({"epoch": epoch + 1, "samples": emitted}) + "\n")
         avg_stats = {k: v / max(1, steps_ep) for k, v in running.items()}
 
         should_val = (
@@ -315,9 +332,10 @@ def main() -> None:
                 "held_out": args.held_out,
                 "dataset": args.dataset,
             }
-            if improved:
-                torch.save(payload, args.run_dir / "best_ema.pt")
-            torch.save(payload, last_path)
+            for path in ([args.run_dir / "best_ema.pt", last_path] if improved else [last_path]):
+                temp = path.with_suffix(".tmp")
+                torch.save(payload, temp)
+                temp.replace(path)
 
             with (args.run_dir / "history.csv").open("w", newline="", encoding="utf-8") as f:
                 writer = csv.DictWriter(f, fieldnames=list(history[0].keys()))

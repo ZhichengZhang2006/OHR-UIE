@@ -1,6 +1,8 @@
 # OHR-UIE · OHR-Small / OHR-v2
 
-**当前开发版本 `v2.0.0`（Colab 就绪，原生小波风格解耦 + 解析增益-噪声耦合 + 区域风险安全门）** · [v2.0.0 说明](versions/v2.0.0/README.md) · [Colab 笔记本](colab/OHR_v2_Colab.ipynb)
+**v2.0.1 五域联合训练基线** · [复现说明](versions/v2.0.1/README.md) · [训练与评测](reports/v2_joint_20261217/REPORT.md) · [v2 架构](versions/v2.0.0/README.md)
+
+344,152 参数，单套权重，五域等权 PSNR 26.516 dB。以下 v1.6 记录保留作历史比较。
 
 第一次接手本项目，请依次阅读 [从零接手指南](docs/AI_START_HERE.md)、[完整版本索引](docs/VERSION_HISTORY.md) 与所需版本的独立 README。每个版本入口保留当时的完整源码快照，`versions/` 则提供统一格式的模块、训练协议、结果和证据边界说明。项目只有 OHR-UIE 一条版本线；LAUD-UIE 与 Multiband-UIE 的实验不属于本仓库。
 

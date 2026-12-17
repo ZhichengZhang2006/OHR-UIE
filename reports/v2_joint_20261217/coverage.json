@@ -1,0 +1,11 @@
+{
+  "epochs": 160,
+  "per_domain_exposures": 163840,
+  "unique_training_pairs": {
+    "UIEB": 711,
+    "LSUI": 3163,
+    "EUVP-s": 1744,
+    "EUVP-d": 4415,
+    "UFO": 1040
+  }
+}

@@ -11,6 +11,7 @@ Reports:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import time
 from pathlib import Path
@@ -63,7 +64,7 @@ def compute_uiqm(pred_hwc: np.ndarray) -> float:
 
 
 def load_ohr_v2_ckpt(ckpt_path: Path, ablation: Optional[str] = None, use_raw: bool = False):
-    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     ab = ablation or ckpt.get("ablation", "full")
     model = build_ohr_v2(ab)
     state = ckpt["model"] if (use_raw and "model" in ckpt) else ckpt.get("ema_model", ckpt.get("model", ckpt))
@@ -79,8 +80,10 @@ def evaluate_domains(
     device: torch.device,
     side: int = 256,
     max_images: int = 0,
+    per_image_path: Optional[Path] = None,
 ) -> Dict[str, object]:
     model.eval()
+    records = []
     per_domain: Dict[str, Dict[str, float]] = {}
 
     corr_samples_gr: List[float] = []
@@ -94,7 +97,7 @@ def evaluate_domains(
         loader = DataLoader(ds, batch_size=8, shuffle=False, num_workers=0)
         psnrs, raw_psnrs, ssim_g11, ssim_b5, de00s = [], [], [], [], []
         seen = 0
-        for raw, target, _, _ in loader:
+        for raw, target, _, names in loader:
             raw_d = raw.to(device)
             pred, aux = model(raw_d, return_aux=True)
             pred_c = pred.float().clamp(0.0, 1.0)
@@ -120,9 +123,11 @@ def evaluate_domains(
             if dark_mask.any():
                 alpha_l_risk_means.append(float(al[dark_mask].mean()))
 
-            for p_i, t_i, r_i in zip(pred_np, targ_np, raw_np):
+            for name, p_i, t_i, r_i in zip(names, pred_np, targ_np, raw_np):
                 m_pred = paired_metrics(p_i, t_i)
                 m_raw = paired_metrics(r_i, t_i)
+                records.append({"domain": dom, "id": name, **m_pred,
+                                **{"raw_" + k: v for k, v in m_raw.items()}})
                 psnrs.append(m_pred["psnr_db"])
                 raw_psnrs.append(m_raw["psnr_db"])
                 ssim_g11.append(m_pred["ssim_gaussian11"])
@@ -170,6 +175,12 @@ def evaluate_domains(
         "alpha_c_mean": float(np.mean(alpha_c_means)),
         "alpha_l_dark20_mean": float(np.mean(alpha_l_risk_means)) if alpha_l_risk_means else float("nan"),
     }
+    if per_image_path is not None:
+        per_image_path.parent.mkdir(parents=True, exist_ok=True)
+        with per_image_path.open("w", newline="", encoding="utf8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer.writeheader()
+            writer.writerows(records)
     return {"per_domain": per_domain, "macro": macro, "physics": physics}
 
 
@@ -247,7 +258,9 @@ def benchmark_efficiency(model, device: torch.device) -> Dict[str, float]:
 
     model.eval()
     dummy = torch.randn(1, 3, 256, 256, device=device)
-    macs, params = profile(model, inputs=(dummy,), verbose=False)
+    # Some THOP versions omit affine parameters of normalization layers.
+    params = sum(p.numel() for p in model.parameters())
+    macs, _ = profile(model, inputs=(dummy,), verbose=False)
     for _ in range(15):
         _ = model(dummy)
     if device.type == "cuda":
@@ -293,7 +306,8 @@ def main() -> None:
     model = model.to(device)
 
     eff = benchmark_efficiency(model, device)
-    fr = evaluate_domains(model, args.data_root, args.domains, device, max_images=args.max_images)
+    fr = evaluate_domains(model, args.data_root, args.domains, device, max_images=args.max_images,
+                          per_image_path=args.out.with_suffix(".csv"))
     stress = (
         {}
         if args.skip_stress

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import random
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
@@ -57,6 +58,15 @@ class PairedDomainDataset(Dataset):
         self.use_domain_rand = use_domain_rand
         self.domain_rand_prob = domain_rand_prob
 
+        self.cache = None
+        index = Path(root) / "joint_index.json"
+        if index.is_file():
+            if side != 256:
+                raise ValueError("The audited RGB cache is fixed at 256 pixels")
+            manifest = json.loads(index.read_text())
+            self.cache = np.load(manifest["cache"], mmap_mode="r")
+            self.pairs = manifest["splits"][split][dataset]
+            return
         split_dir = Path(root) / dataset / split
         in_paths = _list_images(split_dir / "input")
         gt_paths = _list_images(split_dir / "GT")
@@ -71,11 +81,16 @@ class PairedDomainDataset(Dataset):
         return len(self.pairs)
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor, str, str]:
-        ip, gp = self.pairs[idx]
-        with Image.open(ip) as im_in:
-            inp = ImageOps.exif_transpose(im_in).convert("RGB")
-        with Image.open(gp) as im_gt:
-            tar = ImageOps.exif_transpose(im_gt).convert("RGB")
+        if self.cache is not None:
+            name, row = self.pairs[idx]
+            inp, tar = (Image.fromarray(a) for a in self.cache[row])
+        else:
+            ip, gp = self.pairs[idx]
+            name = ip.name
+            with Image.open(ip) as im_in:
+                inp = ImageOps.exif_transpose(im_in).convert("RGB")
+            with Image.open(gp) as im_gt:
+                tar = ImageOps.exif_transpose(im_gt).convert("RGB")
 
         if inp.size != (self.side, self.side):
             inp = inp.resize((self.side, self.side), Image.Resampling.BILINEAR)
@@ -99,7 +114,7 @@ class PairedDomainDataset(Dataset):
         tar_t = TF.to_tensor(tar)
         if self.training and self.use_domain_rand and random.random() < self.domain_rand_prob:
             inp_t = apply_domain_randomization(inp_t)
-        return inp_t, tar_t, self.dataset, ip.name
+        return inp_t, tar_t, self.dataset, name
 
 
 class SourceBalancedDataset(Dataset):
